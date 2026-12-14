@@ -59,7 +59,16 @@ export async function createOrganization(input: CreateOrganizationInput): Promis
 
 export async function updateOrganization(orgId: string, patch: Partial<Organization>) {
   const allowed: (keyof Organization)[] = ['name', 'legal_name', 'industry', 'city', 'address', 'phone', 'email', 'tax_id', 'registration_number', 'logo_path', 'default_language']
-  const clean = Object.fromEntries(Object.entries(patch).filter(([k]) => allowed.includes(k as keyof Organization)))
+  const required: (keyof Organization)[] = ['name', 'industry', 'default_language']
+  // Blank optional fields are stored as NULL (CHECK constraints validate non-empty values).
+  const clean = Object.fromEntries(
+    Object.entries(patch)
+      .filter(([k]) => allowed.includes(k as keyof Organization))
+      .map(([k, v]) => {
+        const value = typeof v === 'string' ? v.trim() : v
+        return [k, value === '' && !required.includes(k as keyof Organization) ? null : value]
+      }),
+  )
   const { error } = await db().from('organizations').update(clean).eq('id', orgId)
   if (error) throw error
 }
@@ -109,7 +118,6 @@ export async function fetchBranches(orgId: string): Promise<Branch[]> {
 
 export async function saveBranch(orgId: string, branch: Partial<Branch> & { code: string; name: string }) {
   const payload = {
-    organization_id: orgId,
     code: branch.code,
     name: branch.name,
     city: branch.city || null,
@@ -117,7 +125,10 @@ export async function saveBranch(orgId: string, branch: Partial<Branch> & { code
     phone: branch.phone || null,
     is_active: branch.is_active ?? true,
   }
-  const q = branch.id ? db().from('branches').update(payload).eq('id', branch.id) : db().from('branches').insert(payload)
+  // organization_id is immutable server-side: only sent on insert.
+  const q = branch.id
+    ? db().from('branches').update(payload).eq('id', branch.id).eq('organization_id', orgId)
+    : db().from('branches').insert({ ...payload, organization_id: orgId })
   const { error } = await q
   if (error) throw error
 }

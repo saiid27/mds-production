@@ -89,5 +89,8 @@
   "account_has_children": "Un compte ayant des sous-comptes doit rester un compte de regroupement.",
   "system_account_protected": "Ce compte système ne peut pas être restructuré ni désactivé ({{detail}}).",
   "file_too_large": "Le fichier est trop volumineux (2 Mo maximum).",
-  "invalid_file_type": "Ce type de fichier n'est pas autorisé."
+  "invalid_file_type": "Ce type de fichier n'est pas autorisé.",
+  "exchange_rate_not_applicable": "Aucun taux n'est nécessaire pour cette devise (devise de base ou rapport fixe MRU/MRO).",
+  "rate_date_required": "La date du taux est obligatoire.",
+  "headquarters_cannot_be_deactivated": "Le siège ne peut pas être désactivé."
 }

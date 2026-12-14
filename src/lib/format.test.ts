@@ -18,7 +18,7 @@ describe('formatAmount', () => {
 
   it('uses French separators', () => {
     const s = formatAmount('1234.5', 'EUR', 'fr')
-    expect(s.replace(/[\s  ]/g, ' ')).toBe('1 234,50')
+    expect(s.replace(/[\s\u00a0\u202f]/g, ' ')).toBe('1 234,50')
   })
 
   it('keeps Latin digits in Arabic', () => {

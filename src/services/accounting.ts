@@ -58,8 +58,11 @@ export async function fetchCostCenters(orgId: string): Promise<CostCenter[]> {
 }
 
 export async function saveCostCenter(orgId: string, input: { id?: string; code: string; name: string; is_active?: boolean }) {
-  const payload = { organization_id: orgId, code: input.code.trim(), name: input.name.trim(), is_active: input.is_active ?? true }
-  const q = input.id ? db().from('cost_centers').update(payload).eq('id', input.id) : db().from('cost_centers').insert(payload)
+  const payload = { code: input.code.trim(), name: input.name.trim(), is_active: input.is_active ?? true }
+  // organization_id is immutable server-side: only sent on insert.
+  const q = input.id
+    ? db().from('cost_centers').update(payload).eq('id', input.id).eq('organization_id', orgId)
+    : db().from('cost_centers').insert({ ...payload, organization_id: orgId })
   const { error } = await q
   if (error) throw error
 }
@@ -188,9 +191,12 @@ export async function fetchExchangeRates(orgId: string): Promise<ExchangeRate[]>
 }
 
 export async function saveExchangeRate(orgId: string, input: { currency_code: string; rate_date: string; rate: string }) {
-  const { error } = await db()
-    .from('exchange_rates')
-    .upsert({ organization_id: orgId, ...input, source: 'manual' }, { onConflict: 'organization_id,currency_code,rate_date' })
+  const { error } = await db().rpc('save_exchange_rate', {
+    p_org: orgId,
+    p_currency: input.currency_code,
+    p_rate_date: input.rate_date,
+    p_rate: input.rate,
+  })
   if (error) throw error
 }
 

@@ -89,5 +89,8 @@
   "account_has_children": "يجب أن يبقى الحساب الذي له حسابات فرعية حسابًا رئيسيًا.",
   "system_account_protected": "لا يمكن إعادة هيكلة حساب النظام هذا أو تعطيله ({{detail}}).",
   "file_too_large": "الملف كبير جدًا (2 ميغابايت كحد أقصى).",
-  "invalid_file_type": "نوع الملف غير مسموح."
+  "invalid_file_type": "نوع الملف غير مسموح.",
+  "exchange_rate_not_applicable": "لا حاجة لسعر صرف لهذه العملة (العملة الأساسية أو النسبة الثابتة بين MRU وMRO).",
+  "rate_date_required": "تاريخ السعر مطلوب.",
+  "headquarters_cannot_be_deactivated": "لا يمكن تعطيل الفرع الرئيسي."
 }

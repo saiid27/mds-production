@@ -201,7 +201,7 @@ select public.delete_journal_draft(:'je_self');
 -- ---------------------------------------------------------------------------
 -- 9. Multi-currency & rounding
 -- ---------------------------------------------------------------------------
-insert into public.exchange_rates (organization_id, currency_code, rate_date, rate) values (:'org', 'USD', :'y0', 3.3333333333);
+select public.save_exchange_rate(:'org', 'USD', :'y0', 3.3333333333);
 select public.save_journal_entry(jsonb_build_object('organization_id', :'org', 'entry_date', :'d_feb15', 'description', 'USD sale', 'currency_code', 'USD',
           'lines', jsonb_build_array(
              jsonb_build_object('account_id', :'bank', 'debit', '1.00'),

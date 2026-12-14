@@ -89,5 +89,8 @@
   "account_has_children": "An account with sub-accounts must remain a header account.",
   "system_account_protected": "This system account cannot be restructured or deactivated ({{detail}}).",
   "file_too_large": "The file is too large (maximum 2 MB).",
-  "invalid_file_type": "This file type is not allowed."
+  "invalid_file_type": "This file type is not allowed.",
+  "exchange_rate_not_applicable": "No exchange rate is needed for this currency (base currency or the fixed MRU/MRO ratio).",
+  "rate_date_required": "The rate date is required.",
+  "headquarters_cannot_be_deactivated": "The headquarters branch cannot be deactivated."
 }
