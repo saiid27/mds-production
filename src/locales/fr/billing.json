@@ -1,0 +1,177 @@
+{
+  "title": "Abonnement et paiements",
+  "subtitle": "Gérez votre abonnement et envoyez vos justificatifs de paiement.",
+  "not_manager": "Seuls les membres autorisés peuvent gérer la facturation.",
+  "state": {
+    "trial": "Essai",
+    "active": "Actif",
+    "expired": "Expiré",
+    "none": "Sans abonnement",
+    "suspended": "Suspendu",
+    "archived": "Archivé"
+  },
+  "payment_status": {
+    "draft": "Brouillon",
+    "pending": "En attente de validation",
+    "under_review": "En cours de vérification",
+    "approved": "Approuvé",
+    "rejected": "Rejeté",
+    "cancelled": "Annulé"
+  },
+  "banner": {
+    "renew": "Renouveler l’abonnement",
+    "renew_now": "Renouveler maintenant",
+    "subscribe": "S’abonner",
+    "trial": "Essai — {{days}} jours restants"
+  },
+  "fields": {
+    "amount": "Montant",
+    "days_left": "Jours restants",
+    "expires_at": "Expire le",
+    "merchant": "Commerçant",
+    "method": "Moyen de paiement",
+    "notes": "Notes",
+    "organization": "Organisation",
+    "payment_date": "Date du paiement",
+    "plan": "Formule",
+    "proof": "Justificatif de paiement",
+    "reference": "Référence de transaction",
+    "sender_phone": "Téléphone de l’expéditeur",
+    "status": "État",
+    "submitted_at": "Envoyé le"
+  },
+  "methods": {
+    "none": "Aucun moyen de paiement configuré. Contactez le support.",
+    "qr_alt": "Code QR de paiement : {{name}}",
+    "recipient": "Bénéficiaire",
+    "recipient_account": "Compte du bénéficiaire",
+    "recipient_phone": "Téléphone du bénéficiaire",
+    "title": "Instructions de paiement"
+  },
+  "notifications": {
+    "mark_read": "Marquer comme lu",
+    "title": "Notifications",
+    "kinds": {
+      "payment_approved": "Paiement approuvé",
+      "payment_rejected": "Paiement rejeté",
+      "subscription_extended": "Abonnement prolongé",
+      "account_suspended": "Compte suspendu",
+      "account_restored": "Compte rétabli",
+      "support_reply": "Nouvelle réponse du support",
+      "plan_changed": "Formule modifiée"
+    }
+  },
+  "paid": {
+    "open_requests": "Demandes ouvertes : {{count}}",
+    "renew_title": "Renouveler votre abonnement",
+    "submit_payment": "Envoyer un justificatif",
+    "text": "Payez par un moyen configuré puis envoyez un justificatif à valider.",
+    "title": "Abonnement payant"
+  },
+  "pay": {
+    "amount_hint": "Indiquez le montant réellement payé.",
+    "back": "Retour à la facturation",
+    "manual_notice": "Le justificatif nécessite une validation manuelle par un administrateur.",
+    "proof_hint": "Joignez un reçu lisible ou une capture du transfert.",
+    "reference_invalid": "Saisissez une référence de transaction valide.",
+    "step_method": "Moyen de paiement",
+    "step_plan": "Choisir une formule",
+    "step_proof": "Justificatif",
+    "submit": "Envoyer pour validation",
+    "subtitle": "Votre abonnement est activé après validation du paiement.",
+    "success": "Justificatif envoyé",
+    "success_next": "Un administrateur examinera votre demande.",
+    "title": "Envoyer un paiement",
+    "title_correct": "Corriger la demande de paiement",
+    "unavailable_text": "Contactez le propriétaire de votre organisation ou le support.",
+    "unavailable_title": "Envoi de paiement indisponible"
+  },
+  "plans": {
+    "choose": "Choisir cette formule",
+    "days": "{{count}} jours",
+    "months": "{{count}} mois",
+    "none": "Aucune formule payante disponible",
+    "text": "Choisissez une formule, payez et envoyez votre justificatif.",
+    "title": "Formules disponibles"
+  },
+  "receipts": {
+    "title": "Reçus d’abonnement",
+    "document_title": "Reçu de paiement d’abonnement",
+    "footer": "Merci. Conservez ce reçu."
+  },
+  "requests": {
+    "cancel": "Annuler la demande",
+    "cancel_text": "Cette demande ne sera plus examinée.",
+    "cancel_title": "Annuler la demande de paiement ?",
+    "cancelled": "Demande annulée",
+    "correct": "Corriger et renvoyer",
+    "empty": "Aucune demande de paiement",
+    "title": "Demandes de paiement"
+  },
+  "required": {
+    "ask_owner": "Demandez au propriétaire de renouveler.",
+    "data_safe": "Vos données comptables sont conservées.",
+    "export": "Exporter les données disponibles",
+    "renew": "Renouveler l’abonnement",
+    "support": "Contacter le support",
+    "suspended_text": "Contactez le support pour examiner votre compte.",
+    "suspended_title": "Compte suspendu",
+    "text": "Un abonnement actif est requis pour accéder aux fonctions ERP.",
+    "title": "Abonnement requis",
+    "upload_proof": "Envoyer un justificatif"
+  },
+  "support": {
+    "title": "Assistance",
+    "subtitle": "Contactez l’équipe du support.",
+    "category": "Catégorie",
+    "closed_notice": "Ce ticket est fermé.",
+    "created": "Ticket créé",
+    "email": "E-mail",
+    "empty": "Aucun ticket de support",
+    "empty_text": "Créez un ticket pour contacter le support.",
+    "hours": "Horaires du support",
+    "message": "Message",
+    "new": "Nouveau ticket",
+    "phone": "Téléphone",
+    "reply_placeholder": "Écrivez votre réponse",
+    "select": "Sélectionner un ticket",
+    "select_text": "Choisissez un ticket pour lire la conversation.",
+    "send": "Envoyer",
+    "staff": "Équipe du support",
+    "subject": "Objet",
+    "use_tickets": "Utiliser un ticket de support",
+    "whatsapp": "WhatsApp",
+    "you": "Vous",
+    "status": {
+      "open": "Ouvert",
+      "answered": "Répondu",
+      "closed": "Fermé"
+    },
+    "categories": {
+      "account": "Compte",
+      "billing": "Facturation",
+      "technical": "Technique",
+      "other": "Autre"
+    }
+  },
+  "trial": {
+    "confirm_text": "Commencer votre essai gratuit d’un mois calendaire ?",
+    "confirm_title": "Commencer l’essai gratuit",
+    "not_eligible": "Ce compte n’est pas éligible à un nouvel essai.",
+    "owner_only": "Seul le propriétaire peut démarrer l’essai.",
+    "start": "Commencer l’essai gratuit",
+    "started": "Essai gratuit commencé",
+    "text": "Essayez les fonctions ERP pendant un mois calendaire.",
+    "title": "Essai gratuit d’un mois",
+    "verify_phone_link": "Vérifier le téléphone",
+    "verify_phone_text": "Vérifiez votre téléphone avant de démarrer l’essai.",
+    "verify_phone_title": "Vérification du téléphone requise"
+  },
+  "periods": {
+    "trial": "Essai",
+    "monthly": "Mensuel",
+    "quarterly": "Trimestriel",
+    "annual": "Annuel",
+    "custom": "Personnalisé"
+  }
+}

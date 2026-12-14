@@ -34,7 +34,7 @@ export function useMemberNames(orgId: string) {
   const q = useQuery({ queryKey: accountingKeys.members(orgId), queryFn: () => fetchMembers(orgId) })
   return useMemo(() => {
     const map = new Map<string, string>()
-    for (const m of q.data ?? []) map.set(m.user_id, m.full_name || m.email)
+    for (const m of q.data ?? []) map.set(m.user_id, m.full_name || m.phone || m.email || '—')
     return map
   }, [q.data])
 }

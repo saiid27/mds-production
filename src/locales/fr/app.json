@@ -45,8 +45,11 @@
       "organization": "Organisation",
       "audit": "Journal d'audit",
       "settings": "Mes paramètres",
-      "help": "Centre d'aide"
-    }
+      "help": "Centre d'aide",
+      "billing": "Abonnement",
+      "support": "Assistance"
+    },
+    "open_menu": "Ouvrir le menu"
   },
   "crumbs": {
     "label": "Fil d'Ariane",
@@ -195,7 +198,7 @@
   },
   "members": {
     "invite_title": "Inviter un membre",
-    "invite_hint": "Un lien d'invitation est généré. Transmettez-le de façon sécurisée ; il expire après 7 jours.",
+    "invite_hint": "Invitez un employé par téléphone. Partagez le lien généré de façon sécurisée.",
     "invite": "Inviter",
     "role": "Rôle",
     "roles": "Rôles",
@@ -289,7 +292,15 @@
     "last_sign_in": "Dernière connexion : {{date}}",
     "sign_out_all": "Se déconnecter de tous les appareils",
     "sign_out_all_text": "Toutes vos sessions actives, y compris celle-ci, seront fermées.",
-    "login_activity_note": "L'historique détaillé des connexions n'est pas encore disponible."
+    "login_activity_note": "L'historique détaillé des connexions n'est pas encore disponible.",
+    "phone_is_verified": "Téléphone vérifié",
+    "phone_new": "Nouveau numéro de téléphone",
+    "phone_none": "Aucun numéro de téléphone",
+    "phone_send_code": "Envoyer le code de vérification",
+    "phone_text": "Vérifiez votre téléphone pour sécuriser votre compte.",
+    "phone_title": "Numéro de téléphone",
+    "phone_unverified": "Téléphone non vérifié",
+    "phone_verified": "Téléphone vérifié avec succès"
   },
   "audit": {
     "title": "Journal d'audit",
@@ -395,7 +406,8 @@
     "projects_manage": "Gérer les projets",
     "documents_view": "Consulter les documents",
     "documents_manage": "Gérer les documents",
-    "ai_use": "Utiliser MDS AI"
+    "ai_use": "Utiliser MDS AI",
+    "printing_manage": "Configurer les imprimantes et l'impression"
   },
   "permission_modules": {
     "organization": "Organisation",
@@ -413,7 +425,8 @@
     "budgets": "Budgets",
     "projects": "Projets",
     "documents": "Documents",
-    "ai": "MDS AI"
+    "ai": "MDS AI",
+    "hardware": "Matériel"
   },
   "countries": {
     "MR": "Mauritanie",

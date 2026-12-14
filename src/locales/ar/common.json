@@ -58,5 +58,7 @@
   "results_count_two": "نتيجتان",
   "results_count_few": "{{count}} نتائج",
   "results_count_many": "{{count}} نتيجة",
-  "results_count_other": "{{count}} نتيجة"
+  "results_count_other": "{{count}} نتيجة",
+  "all": "الكل",
+  "select": "اختر"
 }

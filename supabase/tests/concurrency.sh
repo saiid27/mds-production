@@ -10,6 +10,7 @@ select tests.login('$OWNER');
 select public.create_organization('{"name":"Concurrency Test","base_currency":"MRU"}'::jsonb);
 SQL
 ORG=$("${PSQL[@]}" -c "select id from public.organizations where name = 'Concurrency Test'")
+"${PSQL[@]}" -c "select tests.grant_access('$ORG')" >/dev/null
 CASH=$("${PSQL[@]}" -c "select id from public.accounts where organization_id = '$ORG' and code = '1110'")
 REV=$("${PSQL[@]}" -c "select id from public.accounts where organization_id = '$ORG' and code = '4200'")
 D=$("${PSQL[@]}" -c "select current_date")

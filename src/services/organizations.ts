@@ -11,7 +11,7 @@ export async function fetchProfile(userId: string): Promise<Profile | null> {
   return data as Profile | null
 }
 
-export async function updateProfile(userId: string, patch: Partial<Pick<Profile, 'full_name' | 'phone' | 'preferred_language' | 'last_organization_id'>>) {
+export async function updateProfile(userId: string, patch: Partial<Pick<Profile, 'full_name' | 'preferred_language' | 'last_organization_id'>>) {
   const { error } = await db().from('profiles').update(patch).eq('id', userId)
   if (error) throw error
 }
@@ -188,7 +188,7 @@ export async function setMemberStatus(memberId: string, status: 'active' | 'susp
 export async function fetchInvitations(orgId: string): Promise<Invitation[]> {
   const { data, error } = await db()
     .from('invitations')
-    .select('id, organization_id, email, role_id, branch_id, status, expires_at, created_at')
+    .select('id, organization_id, email, phone, role_id, branch_id, status, expires_at, created_at')
     .eq('organization_id', orgId)
     .order('created_at', { ascending: false })
   if (error) throw error
@@ -216,4 +216,10 @@ export async function acceptInvitation(token: string): Promise<string> {
   const { data, error } = await db().rpc('accept_invitation', { p_token: token })
   if (error) throw error
   return data as string
+}
+
+export async function inviteMemberByPhone(orgId: string, phone: string, roleId: string, branchId?: string | null) {
+  const { data, error } = await db().rpc('invite_member_by_phone', { p_org: orgId, p_phone: phone, p_role_id: roleId, p_branch_id: branchId ?? null })
+  if (error) throw error
+  return data as { invitation_id: string; token: string }
 }

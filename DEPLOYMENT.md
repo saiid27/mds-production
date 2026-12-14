@@ -69,3 +69,16 @@
 Frontend: redeploy the previous Vercel deployment. Database: migrations are
 forward-only; write a new corrective migration. Never edit or delete posted
 accounting data — use reversals.
+
+## Business update rollout
+
+Local changes in this update have not been pushed, deployed or applied to hosted
+Supabase. First use a staging project and follow BUSINESS_UPDATE_ACCEPTANCE.md.
+Review Auth schema access for the session-revocation migration before applying it.
+Configure Phone Auth and a real SMS provider in Supabase (PHONE_AUTHENTICATION.md);
+the repository keeps SMS signup disabled until provider selection/configuration.
+Do not publish production test OTPs. Confirm redirect URLs for the intended domain.
+
+Vercel needs public Supabase URL/key at build time. Printing bridge TLS material
+and pairing tokens belong only on the workstation, never in Vercel or Git. The
+bridge is installed separately and not deployed as a Vercel function.

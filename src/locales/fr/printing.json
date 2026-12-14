@@ -1,0 +1,159 @@
+{
+  "title": "Imprimantes",
+  "subtitle": "Configurez les imprimantes de cette organisation et de ce poste.",
+  "profiles": "Profils d’imprimante",
+  "add": "Ajouter une imprimante",
+  "edit": "Modifier l’imprimante",
+  "all_branches": "Toutes les agences",
+  "empty": "Aucune imprimante configurée",
+  "empty_text": "Ajoutez un profil pour choisir le papier et la connexion.",
+  "delete_title": "Supprimer le profil d’imprimante ?",
+  "density_hint": "Densité thermique, de 1 à 8.",
+  "connected_to": "Connecté à {{name}}",
+  "open_printers": "Paramètres des imprimantes",
+  "physical_notice": "L’envoi des données ne confirme pas l’impression. Vérifiez l’imprimante.",
+  "print": "Imprimer",
+  "print_default": "Imprimer avec les paramètres par défaut",
+  "print_on": "Imprimer sur {{paper}}",
+  "render": {
+    "image": "Rendu image",
+    "text": "Rendu texte"
+  },
+  "render_hint": "Les reçus arabes utilisent le rendu image pour préserver les caractères.",
+  "reset_done": "Paramètres du poste réinitialisés",
+  "status": {
+    "connected": "Connecté : {{name}}",
+    "not_connected": "Non connecté"
+  },
+  "types": {
+    "standard": "Imprimante standard",
+    "thermal": "Imprimante thermique"
+  },
+  "unsupported_browser": "Ce navigateur ne prend pas en charge cette connexion.",
+  "actions": {
+    "connect": "Connecter",
+    "disconnect": "Déconnecter",
+    "reset": "Réinitialiser le poste",
+    "test_page": "Imprimer une page de test",
+    "test_receipt": "Imprimer un reçu de test"
+  },
+  "fields": {
+    "branch": "Agence",
+    "connection": "Connexion",
+    "copies": "Copies",
+    "density": "Densité d’impression",
+    "footer_message": "Message de pied de page",
+    "is_default": "Imprimante par défaut",
+    "margin_mm": "Marge (mm)",
+    "name": "Nom de l’imprimante",
+    "paper": "Format du papier",
+    "printer_type": "Type d’imprimante",
+    "render_mode": "Mode de rendu",
+    "auto_print": "Impression automatique",
+    "open_cash_drawer": "Ouvrir le tiroir-caisse",
+    "auto_cut": "Couper le papier automatiquement",
+    "mark_duplicates": "Marquer les réimpressions"
+  },
+  "history": {
+    "title": "Historique d’impression",
+    "copy": "Copie",
+    "date": "Date",
+    "document": "Document",
+    "empty": "Aucune impression",
+    "failed": "Échec",
+    "reprint": "Réimprimer",
+    "sent": "Envoyé à l’imprimante",
+    "status": "État",
+    "strategy": "Transport"
+  },
+  "hardware_title": "Connexion matérielle",
+  "hardware_text": "Choisissez votre imprimante dans la demande d’autorisation du navigateur.",
+  "capabilities": {
+    "title": "Capacités du navigateur",
+    "text": "Les API matérielles dépendent du navigateur et du système.",
+    "bluetooth_note": "Bluetooth SPP nécessite un port série exposé par le système.",
+    "webserial": "Web Serial",
+    "webusb": "WebUSB",
+    "webbluetooth": "Web Bluetooth",
+    "secureContext": "Contexte sécurisé"
+  },
+  "workstation": {
+    "title": "Ce poste de travail",
+    "text": "La sélection du périphérique reste sur ce poste.",
+    "active": "Profil actif",
+    "baud": "Débit série",
+    "browser_fallback": "Utiliser l’impression navigateur si le matériel est indisponible",
+    "profile": "Profil d’imprimante",
+    "use_default": "Utiliser le profil par défaut"
+  },
+  "connections": {
+    "browser": "Impression navigateur",
+    "usb": "USB",
+    "serial": "Port série",
+    "bluetooth": "Bluetooth SPP",
+    "network_bridge": "Passerelle réseau locale"
+  },
+  "connection_hint": {
+    "browser": "Utilise la boîte d’impression Windows ou macOS.",
+    "usb": "Nécessite WebUSB et une imprimante compatible.",
+    "serial": "Nécessite un port série et l’autorisation du navigateur.",
+    "bluetooth": "Associez d’abord l’imprimante au système puis utilisez son port série.",
+    "network_bridge": "Une passerelle locale sécurisée est requise pour l’impression réseau brute."
+  },
+  "paper": {
+    "58mm": "58 mm",
+    "80mm": "80 mm",
+    "a4": "A4",
+    "a5": "A5"
+  },
+  "strategies": {
+    "browser": "Navigateur",
+    "webusb": "WebUSB",
+    "webserial": "Web Serial",
+    "localbridge": "Passerelle locale sécurisée"
+  },
+  "documents": {
+    "test": "Test",
+    "subscription_receipt": "Reçu d’abonnement",
+    "invoice": "Facture",
+    "sale": "Reçu de vente"
+  },
+  "test": {
+    "footer": "Test uniquement — aucune transaction financière",
+    "item": "Article de test {{n}}",
+    "page_title": "Page de test d’impression",
+    "receipt_title": "Reçu de test d’impression"
+  },
+  "labels": {
+    "receipt_no": "N° de reçu",
+    "invoice_no": "N° de facture",
+    "date": "Date",
+    "cashier": "Caissier",
+    "customer": "Client",
+    "branch": "Agence",
+    "item": "Article",
+    "qty": "Qté",
+    "price": "Prix",
+    "total": "Total",
+    "discount": "Remise",
+    "tax": "Taxe",
+    "payment_method": "Moyen de paiement",
+    "received": "Reçu",
+    "change": "Monnaie rendue",
+    "balance": "Solde",
+    "phone": "Téléphone",
+    "tax_id": "Identifiant fiscal"
+  },
+  "errors": {
+    "printer_connect_failed": "Connexion à l’imprimante impossible.",
+    "print_failed": "Échec d’impression. Réimprimez le document existant."
+  },
+  "duplicate": "DUPLICATA — copie {{copy}}",
+  "printed": "Envoyé à l’impression",
+  "printed_copy": "Copie envoyée à l’impression",
+  "bridge": {
+    "url": "URL de la passerelle locale",
+    "token": "Jeton de jumelage (cet onglet seulement)",
+    "printer": "Identifiant d’imprimante autorisé"
+  }
+}

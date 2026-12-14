@@ -60,6 +60,18 @@ verify_enabled = true
 [auth.sms]
 # Phone authentication stays disabled until an authorised SMS provider is configured.
 enable_signup = false
+# Enable signup only after configuring and verifying an SMS provider.
+enable_confirmations = true
+max_frequency = "60s"
+template = "MDS ERP verification code: {{ .Code }}"
+
+# Optional local Twilio configuration. Hosted projects must be configured in
+# Authentication > Providers > Phone. Never commit provider credentials.
+[auth.sms.twilio]
+enabled = false
+account_sid = ""
+message_service_sid = ""
+auth_token = "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
 
 [edge_runtime]
 enabled = true

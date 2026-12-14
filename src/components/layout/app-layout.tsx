@@ -15,8 +15,14 @@ import {
 } from '@/features/organizations/use-workspace'
 import { WorkspaceContext } from '@/features/organizations/workspace-context'
 import { FullPageSpinner } from '@/features/common/guards'
+import { useBillingOverview } from '@/features/billing/use-billing'
+import { SubscriptionBanner } from '@/features/billing/subscription-banner'
+import { SubscriptionRequired } from '@/features/billing/subscription-required'
+import { hasAccess } from '@/services/billing'
+import { isAllowedWhileRestricted } from '@/app/navigation'
 import { useUiStore } from '@/stores/ui-store'
 import { errorMessage } from '@/lib/errors'
+import { formatPhone } from '@/lib/phone'
 import { updateProfile } from '@/services/organizations'
 import { AppSidebar, SidebarNav } from './app-sidebar'
 import { BranchSwitcher, OrganizationSwitcher } from './org-switcher'
@@ -50,7 +56,8 @@ function UserMenu() {
   const { user, signOut } = useAuth()
   const profile = useProfile()
   const navigate = useNavigate()
-  const name = profile.data?.full_name || user?.email || ''
+  const contact = user?.email || formatPhone(user?.phone)
+  const name = profile.data?.full_name || contact || ''
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -63,7 +70,7 @@ function UserMenu() {
       <DropdownMenuContent align="end" className="w-60">
         <DropdownMenuLabel className="truncate font-normal">
           <span className="block truncate font-semibold text-foreground">{name}</span>
-          <span className="block truncate">{user?.email}</span>
+          <span className="block truncate" dir="ltr">{contact}</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => navigate('/app/settings')}>
@@ -93,6 +100,8 @@ export function AppLayout() {
   const permissions = usePermissions(organization?.id)
   const modules = useModules(organization?.id)
   const { branchId } = useCurrentBranch(organization?.id)
+  const billing = useBillingOverview(organization?.id)
+  const { pathname } = useLocation()
   const collapsed = useUiStore((s) => s.sidebarCollapsed)
   const toggleSidebar = useUiStore((s) => s.toggleSidebar)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -131,7 +140,9 @@ export function AppLayout() {
       </div>
     )
   if (!organization || !ctx) return <Navigate to="/onboarding" replace />
-  if (permissions.isLoading || modules.isLoading) return <FullPageSpinner />
+  if (permissions.isLoading || modules.isLoading || billing.isLoading) return <FullPageSpinner />
+  // UX gate only; if the state cannot be loaded the database still enforces access.
+  const restricted = billing.data ? !hasAccess(billing.data.state) : false
 
   const persistLanguage = (lang: string) => {
     if (user) void updateProfile(user.id, { preferred_language: lang as 'ar' | 'fr' | 'en' }).catch(() => undefined)
@@ -188,9 +199,10 @@ export function AppLayout() {
           {organization.is_demo && (
             <div className="bg-warning/15 px-4 py-1.5 text-center text-xs font-medium text-amber-800 dark:text-warning">{t('app:demo_banner')}</div>
           )}
+          {billing.data && <SubscriptionBanner billing={billing.data} />}
           <main className="mx-auto w-full max-w-[1400px] flex-1 p-3 sm:p-5 lg:p-6">
             <Breadcrumbs />
-            <Outlet />
+            {restricted && billing.data && !isAllowedWhileRestricted(pathname) ? <SubscriptionRequired billing={billing.data} /> : <Outlet />}
           </main>
         </div>
       </div>

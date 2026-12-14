@@ -16,6 +16,7 @@
 select tests.create_user(:owner::uuid, 'reports@example.test');
 select tests.login(:owner::uuid);
 select public.create_organization('{"name":"Delta Consulting","industry":"services","base_currency":"MRU","coa_template":"services"}'::jsonb) as org \gset
+select tests.grant_access(:'org'::uuid);
 
 select id as cash     from public.accounts where organization_id = :'org' and code = '1110' \gset
 select id as bank     from public.accounts where organization_id = :'org' and code = '1120' \gset

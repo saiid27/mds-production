@@ -111,3 +111,19 @@ organizations; `branding/` writes require `org.settings.manage`; other areas
 require `documents.manage`; only branding files can be deleted. (Storage
 policies are guarded to apply only where the `storage` schema exists and are
 not covered by the local SQL test harness — see [TESTING.md](TESTING.md).)
+
+## Business update migrations
+
+| Migration | Content |
+| --- | --- |
+| `20261215000100` | Verified phone identity and phone-bound employee invitations |
+| `20261215000200` | Platform roles, permissions, MFA enforcement, settings, append-only platform audits |
+| `20261215000300` | Plans, methods, subscriptions, trial claims, periods, payment evidence/receipts, suspension, support, notifications and reports |
+| `20261215000400` | Tenant printer profiles and print-attempt history |
+| `20261215000500` | Private revoked session IDs, permission gates, administrator session revocation RPC |
+| `20261215000600` | Local bridge print strategy |
+
+Invitations now allow email or phone identity; merchant UI uses phone. Verified
+phone comes from Auth, not writable metadata. Public tables retain RLS and
+financial records remain immutable after posting. Billing rows are not merchant
+journal entries. Private Storage buckets/policies need hosted integration tests.

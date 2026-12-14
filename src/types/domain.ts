@@ -104,7 +104,8 @@ export interface MemberRoleRef {
 export interface Member {
   member_id: string
   user_id: string
-  email: string
+  phone: string | null
+  email: string | null
   full_name: string | null
   is_owner: boolean
   status: 'active' | 'suspended'
@@ -116,7 +117,8 @@ export interface Member {
 export interface Invitation {
   id: string
   organization_id: string
-  email: string
+  phone: string | null
+  email: string | null
   role_id: string
   branch_id: string | null
   status: 'pending' | 'accepted' | 'revoked' | 'expired'

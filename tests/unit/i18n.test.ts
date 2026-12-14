@@ -110,6 +110,13 @@ describe('translation keys used in source code', () => {
     expectKeys('app', ['accounting', ...SELECTABLE_MODULES].map((m) => `modules.${m}`))
     expectKeys('app', COA_TEMPLATES.map((c) => `coa_templates.${c}`))
     expectKeys('app', BASE_CURRENCIES.map((c) => `currencies.${c}`))
+    expectKeys('billing', ['trial','active','expired','none','suspended','archived'].map(s => `state.${s}`))
+    expectKeys('billing', ['draft','pending','under_review','approved','rejected','cancelled'].map(s => `payment_status.${s}`))
+    expectKeys('admin', ['overview','merchants','payments','plans','payment_methods','support','reports','audit','security','admins','roles','settings'].map(s => `nav.${s}`))
+    expectKeys('printing', ['browser','usb','serial','bluetooth','network_bridge'].flatMap(s => [`connections.${s}`, `connection_hint.${s}`]))
+    expectKeys('printing', ['browser','webusb','webserial','localbridge'].map(s => `strategies.${s}`))
+    expectKeys('printing', ['receipt_no','invoice_no','date','cashier','customer','branch','item','qty','price','total','discount','tax','payment_method','received','change','balance','phone','tax_id'].map(s => `labels.${s}`))
+
     expectKeys('app', ['today', 'week', 'month', 'quarter', 'year', 'custom'].map((p) => `periods.${p}`))
   })
 })
@@ -137,9 +144,23 @@ describe('database ↔ translation coverage', () => {
   })
 
   it('every default role has a label', () => {
-    const fn = sql.slice(sql.indexOf('private.seed_default_roles'))
+    const start = sql.indexOf('private.seed_default_roles')
+    const fn = sql.slice(start, sql.indexOf('$$;', start))
     const roles = [...new Set([...fn.matchAll(/\('([a-z_]+)',\s+'[A-Z][A-Za-z -]+',/g)].map((m) => m[1]!))]
     expect(roles.length).toBeGreaterThanOrEqual(14)
     for (const lang of LANGS) expect(roles.filter((r) => !hasKey(lang, 'app', `roles.${r}`)), lang).toEqual([])
+  })
+
+  it('every platform role and platform permission has a label', () => {
+    const roleBlock = sql.slice(sql.indexOf('insert into public.platform_roles'))
+    const roles = [...roleBlock.slice(0, roleBlock.indexOf(';')).matchAll(/\('([a-z_]+)',/g)].map((m) => m[1]!)
+    expect(roles.length).toBe(4)
+    const permBlock = sql.slice(sql.indexOf('insert into public.platform_permissions'))
+    const perms = [...permBlock.slice(0, permBlock.indexOf(';')).matchAll(/\('(platform\.[a-z_.]+)'/g)].map((m) => m[1]!)
+    expect(perms.length).toBeGreaterThanOrEqual(15)
+    for (const lang of LANGS) {
+      expect(roles.filter((r) => !hasKey(lang, 'admin', `roles.${r}`)), lang).toEqual([])
+      expect(perms.filter((p) => !hasKey(lang, 'admin', `permissions.${p.replace(/\./g, '_')}`)), lang).toEqual([])
+    }
   })
 })

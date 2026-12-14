@@ -20,9 +20,9 @@ be configured before launch.)
 | Ledger integrity | Double submission / retries | Idempotency keys with request hash; posting is idempotent; gapless numbering under row lock (concurrency-tested) |
 | Accounts & roles | Privilege escalation | Members cannot grant permissions they lack, cannot edit their own roles/status, cannot modify the owner; system roles protected; column-level grants hide privileged columns (`is_system`, `is_control`, `is_headquarters`, `base_currency`, `status`, `created_by`) |
 | Accounts & roles | Maker-checker bypass | Server enforces approval before posting when enabled and forbids self-approval unless explicitly allowed |
-| User accounts | Credential theft / weak passwords | Supabase Auth only (no custom password storage or verification); minimum 10 characters with upper, lower and digits; e-mail confirmation; secure password change; TOTP MFA available; refresh-token rotation; "sign out on all devices" |
+| User accounts | Credential theft / weak passwords | Supabase Auth only (no custom password storage or verification); minimum 10 characters with upper, lower and digits; verified-phone confirmation for merchants; secure password change; TOTP MFA available; refresh-token rotation; "sign out on all devices" |
 | Sessions | Token leakage | Only the publishable (anon) key is shipped; service-role key never used in the frontend; no tokens or passwords logged; query cache and offline drafts cleared on sign-out |
-| Invitations | Token guessing / reuse / hijack | 256-bit random token returned once, only its SHA-256 stored, 7-day expiry, single use, bound to the invited e-mail; `token_hash` not selectable |
+| Invitations | Token guessing / reuse / hijack | 256-bit random token returned once, only its SHA-256 stored, 7-day expiry, single use, bound to the invited verified phone (legacy email supported); `token_hash` not selectable |
 | Files | Unauthorised access | Private bucket; signed URLs; path-based policies `<org_id>/<area>/…`; MIME allow-list and size limits; logo path confined to the organization's folder |
 | Browser | XSS, clickjacking, mixed content | React escaping (no `dangerouslySetInnerHTML`); strict CSP (`script-src 'self'`, no third-party origins except Supabase), `frame-ancestors 'none'`, `X-Frame-Options: DENY`, HSTS, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP |
 | Browser | Open redirect after login | `safeNext` accepts only same-origin relative paths (rejects `//`, `/\`, control characters) — unit-tested |
@@ -47,8 +47,26 @@ be configured before launch.)
 
 * Rate limiting beyond Supabase Auth's built-in limits (e.g. for RPCs).
 * Login/session history view and anomalous-login alerts.
-* Enforced MFA for privileged roles (MFA is optional today).
+* MFA is enforced for platform administrators; organization-role MFA remains optional.
 * Automated dependency and secret scanning in CI.
 * Storage policies are not covered by the local SQL harness (they require the
   Supabase `storage` schema) and must be verified on a Supabase instance.
 * Formal penetration test and professional review.
+
+## Business update controls
+
+Manual payment approval requires a platform reviewer with MFA. Merchants cannot
+self-approve, and activation/renewal is atomic. Subscription expiry and merchant
+suspension are enforced by backend permission checks. Platform administrator
+permissions do not implicitly grant access to merchant accounting.
+
+Session revocation requires an authorized platform operator and a recorded reason.
+Current JWT session IDs are denied by ERP membership/permission gates immediately,
+and Auth refresh sessions are removed. Hosted Auth schema privileges and Storage
+must be tested on staging. New login sessions remain possible unless suspended.
+
+The optional local print bridge binds loopback only and requires trusted TLS,
+an exact allowed Origin, a pairing token and an explicit printer allowlist. It
+never accepts arbitrary commands or browser-selected network addresses. Pairing
+credentials remain in tab memory. See PRINTER_INTEGRATION.md for installation
+and physical-device limitations. SMS provider secrets belong only in Supabase.

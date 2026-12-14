@@ -22,16 +22,19 @@ import { requireSupabase } from '@/lib/supabase'
 import { formatDateTime } from '@/lib/format'
 import { errorMessage } from '@/lib/errors'
 import { LANGUAGES } from '@/i18n'
+import { PhoneCard } from './phone-card'
+import { Link } from 'react-router'
+import { Printer } from 'lucide-react'
 
 function ProfileCard() {
   const { t, i18n } = useTranslation()
   const { user } = useAuth()
   const profile = useProfile()
   const queryClient = useQueryClient()
-  const [values, setValues] = useState<{ full_name: string; phone: string; preferred_language: 'ar' | 'fr' | 'en' } | null>(null)
-  const current = values ?? { full_name: profile.data?.full_name ?? '', phone: profile.data?.phone ?? '', preferred_language: profile.data?.preferred_language ?? 'fr' }
+  const [values, setValues] = useState<{ full_name: string; preferred_language: 'ar' | 'fr' | 'en' } | null>(null)
+  const current = values ?? { full_name: profile.data?.full_name ?? '', preferred_language: profile.data?.preferred_language ?? 'fr' }
   const save = useMutation({
-    mutationFn: () => updateProfile(user!.id, { ...current, phone: current.phone.trim() || null }),
+    mutationFn: () => updateProfile(user!.id, current),
     onSuccess: async () => {
       toast.success(t('common:saved'))
       void i18n.changeLanguage(current.preferred_language)
@@ -45,8 +48,7 @@ function ProfileCard() {
       <CardHeader><CardTitle>{t('app:settings.profile')}</CardTitle></CardHeader>
       <CardContent className="grid gap-4 sm:grid-cols-2">
         <FormField label={t('auth:fields.full_name')} htmlFor="p_name"><Input value={current.full_name} onChange={(e) => setValues({ ...current, full_name: e.target.value })} /></FormField>
-        <FormField label={t('auth:fields.email')} htmlFor="p_email"><Input dir="ltr" value={user?.email ?? ''} disabled /></FormField>
-        <FormField label={t('auth:fields.phone')} htmlFor="p_phone"><Input dir="ltr" value={current.phone} onChange={(e) => setValues({ ...current, phone: e.target.value })} /></FormField>
+        {user?.email && <FormField label={t('auth:fields.email')} htmlFor="p_email"><Input dir="ltr" value={user.email} disabled /></FormField>}
         <FormField label={t('auth:fields.language')} htmlFor="p_lang">
           <NativeSelect value={current.preferred_language} onChange={(e) => setValues({ ...current, preferred_language: e.target.value as 'ar' | 'fr' | 'en' })}>
             {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
@@ -184,9 +186,17 @@ export function SettingsPage() {
     <div className="space-y-4">
       <PageHeader title={t('app:settings.title')} />
       <ProfileCard />
+      <PhoneCard />
       <PasswordCard />
       <MfaCard />
       <SessionsCard />
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2"><Printer className="size-4" /> {t('printing:hardware_title')}</CardTitle>
+          <CardDescription>{t('printing:hardware_text')}</CardDescription>
+        </CardHeader>
+        <CardContent><Button asChild variant="outline"><Link to="/app/settings/printers">{t('printing:open_printers')}</Link></Button></CardContent>
+      </Card>
     </div>
   )
 }

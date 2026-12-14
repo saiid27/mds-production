@@ -37,7 +37,7 @@ flowchart LR
 | Routing | React Router with route-level code splitting (`src/app/router.tsx`) |
 | Forms | React Hook Form + Zod; validation messages are i18n keys |
 | Money | `src/lib/money.ts` (Decimal.js). Amounts are kept as strings in inputs, parsed with locale-aware rules (Arabic-Indic digits, `,`/`.` separators), serialised as exact decimal strings |
-| i18n | Namespaces `common, marketing, auth, app, accounting, reports, errors`. Keys are always fully-qualified (`t('ns:key')`) so tests can scan the source. Arrays (marketing content) are read with `returnObjects` |
+| i18n | Namespaces `common, marketing, auth, app, accounting, reports, errors, admin, billing, printing`. Keys are always fully-qualified (`t('ns:key')`) so tests can scan the source. Arrays (marketing content) are read with `returnObjects` |
 | RTL | `<html dir>` follows the language; layout uses logical utilities (`ms-*`, `ps-*`, `start-*`), icons that imply direction are mirrored with `rtl:rotate-180`; Radix receives the direction through `Direction.Provider` |
 | Errors | Server raises stable codes (`P0001` + code). `lib/errors.ts` maps codes and SQLSTATEs to `errors:*` messages; unknown errors show a generic message (no raw database text) |
 | Offline | Service worker precaches the static shell only (`runtimeCaching: []`). The journal editor autosaves a local draft in IndexedDB keyed by `user:org:kind:id`; drafts are cleared on sign-out. Saving/posting always requires the network |
@@ -74,3 +74,16 @@ Every business row carries `organization_id`. Isolation is enforced by:
 Branch-level restriction: a role assignment may be limited to one branch
 (`member_roles.branch_id`); journal lines on a branch require
 `private.has_branch_access`.
+
+## Subscription, platform and printing update
+
+`features/billing` exposes restricted-mode renewal and support; subscription
+permissions are recomputed in PostgreSQL on every operation. `/admin` has a
+separate context and MFA gate; platform permissions are separate from tenant
+roles. Administrative mutations use RPCs and platform audit logs.
+
+Printing commits no business transaction. `printDocument` renders an existing
+receipt, sends it via browser/WebUSB/Web Serial/authenticated loopback bridge,
+and records the attempt. `scripts/printing-bridge` is a workstation process,
+not an application backend or public network service. See PRINTER_INTEGRATION.md.
+Session revocation gates ERP RLS by revoked JWT session IDs.

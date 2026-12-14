@@ -45,8 +45,11 @@
       "organization": "Organization",
       "audit": "Audit trail",
       "settings": "My settings",
-      "help": "Help center"
-    }
+      "help": "Help center",
+      "billing": "Subscription",
+      "support": "Support"
+    },
+    "open_menu": "Open menu"
   },
   "crumbs": {
     "label": "Breadcrumb",
@@ -195,7 +198,7 @@
   },
   "members": {
     "invite_title": "Invite a member",
-    "invite_hint": "An invitation link is generated. Share it securely with the person; it expires after 7 days.",
+    "invite_hint": "Invite an employee by phone. Share the generated link with them securely.",
     "invite": "Invite",
     "role": "Role",
     "roles": "Roles",
@@ -289,7 +292,15 @@
     "last_sign_in": "Last sign-in: {{date}}",
     "sign_out_all": "Sign out on all devices",
     "sign_out_all_text": "All your active sessions, including this one, will be closed.",
-    "login_activity_note": "A detailed sign-in history is not yet available."
+    "login_activity_note": "A detailed sign-in history is not yet available.",
+    "phone_is_verified": "Phone verified",
+    "phone_new": "New phone number",
+    "phone_none": "No phone number",
+    "phone_send_code": "Send verification code",
+    "phone_text": "Verify your phone number to secure your account.",
+    "phone_title": "Phone number",
+    "phone_unverified": "Phone not verified",
+    "phone_verified": "Phone verified successfully"
   },
   "audit": {
     "title": "Audit trail",
@@ -395,7 +406,8 @@
     "projects_manage": "Manage projects",
     "documents_view": "View documents",
     "documents_manage": "Manage documents",
-    "ai_use": "Use MDS AI"
+    "ai_use": "Use MDS AI",
+    "printing_manage": "Configure printers and printing"
   },
   "permission_modules": {
     "organization": "Organization",
@@ -413,7 +425,8 @@
     "budgets": "Budgets",
     "projects": "Projects",
     "documents": "Documents",
-    "ai": "MDS AI"
+    "ai": "MDS AI",
+    "hardware": "Hardware"
   },
   "countries": {
     "MR": "Mauritania",

@@ -15,7 +15,9 @@ select tests.create_user(:rival::uuid,  'cw-rival@example.test');
 
 select tests.login(:owner::uuid);
 select public.create_organization('{"name":"Delta Services","industry":"services","base_currency":"MRU","coa_template":"services"}'::jsonb) as org \gset
+select tests.grant_access(:'org'::uuid);
 select public.create_organization('{"name":"Delta Second","industry":"services","base_currency":"MRU"}'::jsonb) as org2 \gset
+select tests.grant_access(:'org2'::uuid);
 select id as role_acct   from public.roles where organization_id = :'org' and key = 'accountant' \gset
 select id as role_viewer from public.roles where organization_id = :'org' and key = 'read_only' \gset
 select (public.invite_member(:'org', 'cw-acct@example.test', :'role_acct')) ->> 'token' as tok_acct \gset
@@ -24,6 +26,7 @@ select tests.login(:acct::uuid);   select public.accept_invitation(:'tok_acct');
 select tests.login(:viewer::uuid); select public.accept_invitation(:'tok_viewer');
 select tests.login(:rival::uuid);
 select public.create_organization('{"name":"Rival Co","industry":"retail","base_currency":"MRU"}'::jsonb) as rival_org \gset
+select tests.grant_access(:'rival_org'::uuid);
 reset role;
 
 -- ---------------------------------------------------------------------------
@@ -145,7 +148,8 @@ select tests.throws(format($$update public.organization_members set organization
 -- profiles: updateProfile() — own row only
 -- ---------------------------------------------------------------------------
 select tests.login(:viewer::uuid);
-update public.profiles set full_name = 'Viewer Name', phone = '+222 22 22 22 22', preferred_language = 'ar' where id = :viewer::uuid;
+update public.profiles set full_name = 'Viewer Name', preferred_language = 'ar' where id = :viewer::uuid;
+select tests.throws(format($$update public.profiles set phone = '+22222222222' where id = %L$$, :viewer), '42501', 'the phone number is an auth identifier, not a profile field');
 update public.profiles set full_name = 'Pwned' where id = :owner::uuid;
 select tests.throws(format($$update public.profiles set created_at = now() - interval '1 year' where id = %L$$, :viewer), '42501', 'profile timestamps are not client-writable');
 reset role;

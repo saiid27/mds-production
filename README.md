@@ -87,4 +87,16 @@ Chart-of-accounts templates are generic starting points. MDS ERP Production does
 not claim compliance with any national accounting standard or tax regulation;
 configuration should be reviewed by a qualified accountant. Legal pages on the
 public site are drafts pending legal review. Displayed prices are provisional
-and no payment is collected.
+and should be reviewed before launch. Subscription payments now use manual evidence review; no card processing is implemented.
+
+## Business update (local validation)
+
+Phone/password merchants, one-calendar-month trials, manual subscription payment
+reviews, platform administration with MFA, support and printer profiles are now
+implemented locally. Apply migrations through `20261215000600` to staging before
+using this update. SMS remains disabled until a provider is selected and configured.
+Physical printers and hosted Auth/Storage have not been verified.
+
+See [checkpoint](CHECKPOINT_BUSINESS_UPDATE.md), [phone setup](PHONE_AUTHENTICATION.md),
+[administration](PLATFORM_ADMINISTRATION.md), [billing](SUBSCRIPTIONS_BILLING.md),
+[printers](PRINTER_INTEGRATION.md), and [integration acceptance](BUSINESS_UPDATE_ACCEPTANCE.md).

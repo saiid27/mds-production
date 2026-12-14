@@ -12,6 +12,7 @@ select tests.create_user(:checker::uuid, 'checker@example.test');
 
 select tests.login(:owner::uuid);
 select public.create_organization('{"name":"Gamma Trading","industry":"wholesale","base_currency":"MRU","coa_template":"general","fiscal_year_start_month":1}'::jsonb) as org \gset
+select tests.grant_access(:'org'::uuid);
 reset role;
 
 select id as cash    from public.accounts where organization_id = :'org' and code = '1110' \gset

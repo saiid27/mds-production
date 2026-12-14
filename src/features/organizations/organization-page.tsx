@@ -19,10 +19,13 @@ import { useAuth } from '@/features/auth/auth-context'
 import { useWorkspace } from './workspace-context'
 import { qk, useBranches, useModules } from './use-workspace'
 import {
-  deleteRole, fetchInvitations, fetchMembers, fetchPermissionCatalog, fetchRolePermissions, fetchRoles, inviteMember,
+  deleteRole, fetchInvitations, fetchMembers, fetchPermissionCatalog, fetchRolePermissions, fetchRoles, inviteMemberByPhone,
   revokeInvitation, saveBranch, saveRole, setMemberRoles, setMemberStatus, setModuleEnabled, updateOrganization, uploadOrganizationLogo,
 } from '@/services/organizations'
 import { SELECTABLE_MODULES, INDUSTRIES } from '@/features/onboarding/industry-presets'
+import { PhoneInput } from '@/components/forms/phone-input'
+import { DEFAULT_COUNTRY, toE164, formatPhone } from '@/lib/phone'
+import type { CountryCode } from 'libphonenumber-js'
 import { env } from '@/lib/env'
 import { formatDate } from '@/lib/format'
 import { errorMessage } from '@/lib/errors'
@@ -108,7 +111,8 @@ function MembersTab() {
   const roles = useQuery({ queryKey: orgKeys.roles(organization.id), queryFn: () => fetchRoles(organization.id) })
   const invitations = useQuery({ queryKey: orgKeys.invitations(organization.id), queryFn: () => fetchInvitations(organization.id), enabled: canManage })
   const branches = useBranches(organization.id)
-  const [invite, setInvite] = useState({ email: '', role_id: '', branch_id: '' })
+  const [invite, setInvite] = useState({ phone: '', role_id: '', branch_id: '' })
+  const [country, setCountry] = useState<CountryCode>(DEFAULT_COUNTRY)
   const [link, setLink] = useState<string | null>(null)
   const [editing, setEditing] = useState<Member | null>(null)
   const [selected, setSelected] = useState<string[]>([])
@@ -116,8 +120,8 @@ function MembersTab() {
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['org', organization.id] })
   const onError = (e: unknown) => toast.error(errorMessage(e, t))
   const send = useMutation({
-    mutationFn: () => inviteMember(organization.id, invite.email.trim(), invite.role_id || roles.data![0]!.id, invite.branch_id || null),
-    onSuccess: async (r) => { setLink(`${env.appUrl}/invite/${r.token}`); setInvite({ email: '', role_id: '', branch_id: '' }); await refresh() },
+    mutationFn: () => inviteMemberByPhone(organization.id, toE164(invite.phone, country)!, invite.role_id || roles.data![0]!.id, invite.branch_id || null),
+    onSuccess: async (r) => { setLink(`${env.appUrl}/invite/${r.token}`); setInvite({ phone: '', role_id: '', branch_id: '' }); await refresh() },
     onError,
   })
   const revoke = useMutation({ mutationFn: revokeInvitation, onSuccess: refresh, onError })
@@ -138,7 +142,7 @@ function MembersTab() {
           <CardHeader><CardTitle>{t('app:members.invite_title')}</CardTitle><CardDescription>{t('app:members.invite_hint')}</CardDescription></CardHeader>
           <CardContent className="space-y-3">
             <div className="grid items-end gap-2 sm:grid-cols-[1fr_200px_180px_auto]">
-              <FormField label={t('auth:fields.email')} htmlFor="invite_email"><Input type="email" dir="ltr" value={invite.email} onChange={(e) => setInvite({ ...invite, email: e.target.value })} /></FormField>
+              <FormField label={t('auth:fields.phone')} htmlFor="invite_phone"><PhoneInput id="invite_phone" country={country} onCountryChange={setCountry} value={invite.phone} onChange={(e) => setInvite({ ...invite, phone: e.target.value })} /></FormField>
               <FormField label={t('app:members.role')} htmlFor="invite_role">
                 <NativeSelect value={invite.role_id} onChange={(e) => setInvite({ ...invite, role_id: e.target.value })}>
                   {roles.data?.map((r) => <option key={r.id} value={r.id}>{roleLabel(r)}</option>)}
@@ -150,7 +154,7 @@ function MembersTab() {
                   {branches.data?.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
                 </NativeSelect>
               </FormField>
-              <Button disabled={!/^\S+@\S+\.\S+$/.test(invite.email)} loading={send.isPending} onClick={() => send.mutate()}><MailPlus /> {t('app:members.invite')}</Button>
+              <Button disabled={!toE164(invite.phone, country) || !roles.data?.length} loading={send.isPending} onClick={() => send.mutate()}><MailPlus /> {t('app:members.invite')}</Button>
             </div>
             {link && (
               <Alert variant="success" title={t('app:members.link_title')}>
@@ -179,8 +183,8 @@ function MembersTab() {
             {members.data?.map((m) => (
               <TableRow key={m.member_id}>
                 <TableCell>
-                  <p className="font-medium">{m.full_name || m.email}</p>
-                  <p className="text-xs text-muted-foreground" dir="ltr">{m.email}</p>
+                  <p className="font-medium">{m.full_name || formatPhone(m.phone) || m.email}</p>
+                  <p className="text-xs text-muted-foreground" dir="ltr">{formatPhone(m.phone) || m.email}</p>
                 </TableCell>
                 <TableCell>
                   <span className="flex flex-wrap gap-1">
@@ -218,7 +222,7 @@ function MembersTab() {
           <CardContent className="divide-y">
             {invitations.data?.filter((i) => i.status === 'pending').map((i) => (
               <div key={i.id} className="flex items-center justify-between gap-2 py-2 text-sm">
-                <span dir="ltr">{i.email}</span>
+                <span dir="ltr">{formatPhone(i.phone) || i.email}</span>
                 <span className="text-xs text-muted-foreground">{t('app:members.expires', { date: formatDate(i.expires_at, lang) })}</span>
                 <Button variant="ghost" size="sm" onClick={() => revoke.mutate(i.id)}><Trash2 /> {t('app:members.revoke')}</Button>
               </div>
@@ -229,7 +233,7 @@ function MembersTab() {
 
       <Dialog open={Boolean(editing)} onOpenChange={(o) => !o && setEditing(null)}>
         <DialogContent closeLabel={t('common:close')}>
-          <DialogHeader><DialogTitle>{t('app:members.edit_roles')} — {editing?.full_name || editing?.email}</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>{t('app:members.edit_roles')} — {editing?.full_name || formatPhone(editing?.phone) || editing?.email}</DialogTitle></DialogHeader>
           <div className="grid max-h-80 gap-2 overflow-y-auto sm:grid-cols-2">
             {roles.data?.map((r) => (
               <label key={r.id} className="flex items-center gap-2 rounded-md border p-2 text-sm">

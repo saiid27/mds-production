@@ -58,5 +58,7 @@
   "results_count_two": "{{count}} results",
   "results_count_few": "{{count}} results",
   "results_count_many": "{{count}} results",
-  "results_count_other": "{{count}} results"
+  "results_count_other": "{{count}} results",
+  "all": "All",
+  "select": "Select"
 }

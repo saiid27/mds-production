@@ -1,0 +1,159 @@
+{
+  "title": "Printers",
+  "subtitle": "Configure printers for this organization and workstation.",
+  "profiles": "Printer profiles",
+  "add": "Add printer",
+  "edit": "Edit printer",
+  "all_branches": "All branches",
+  "empty": "No printer configured",
+  "empty_text": "Add a profile to select paper size and connection method.",
+  "delete_title": "Delete printer profile?",
+  "density_hint": "Thermal print density, from 1 to 8.",
+  "connected_to": "Connected to {{name}}",
+  "open_printers": "Printer settings",
+  "physical_notice": "Sending data does not confirm that paper was printed. Check the printer.",
+  "print": "Print",
+  "print_default": "Print with default settings",
+  "print_on": "Print on {{paper}}",
+  "render": {
+    "image": "Image rendering",
+    "text": "Text rendering"
+  },
+  "render_hint": "Arabic receipts use image rendering for reliable shaping.",
+  "reset_done": "Workstation settings reset",
+  "status": {
+    "connected": "Connected: {{name}}",
+    "not_connected": "Not connected"
+  },
+  "types": {
+    "standard": "Standard printer",
+    "thermal": "Thermal printer"
+  },
+  "unsupported_browser": "This browser does not support the requested connection.",
+  "actions": {
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "reset": "Reset workstation",
+    "test_page": "Print test page",
+    "test_receipt": "Print test receipt"
+  },
+  "fields": {
+    "branch": "Branch",
+    "connection": "Connection",
+    "copies": "Copies",
+    "density": "Print density",
+    "footer_message": "Footer message",
+    "is_default": "Default printer",
+    "margin_mm": "Margin (mm)",
+    "name": "Printer name",
+    "paper": "Paper size",
+    "printer_type": "Printer type",
+    "render_mode": "Rendering mode",
+    "auto_print": "Automatic printing",
+    "open_cash_drawer": "Open cash drawer",
+    "auto_cut": "Cut paper automatically",
+    "mark_duplicates": "Mark reprinted copies"
+  },
+  "history": {
+    "title": "Print history",
+    "copy": "Copy",
+    "date": "Date",
+    "document": "Document",
+    "empty": "No print jobs",
+    "failed": "Failed",
+    "reprint": "Reprint",
+    "sent": "Sent to printer",
+    "status": "Status",
+    "strategy": "Transport"
+  },
+  "hardware_title": "Hardware connection",
+  "hardware_text": "Choose your actual printer in the browser permission prompt.",
+  "capabilities": {
+    "title": "Browser capabilities",
+    "text": "Hardware APIs vary by browser and operating system.",
+    "bluetooth_note": "Bluetooth SPP requires a serial port exposed by the operating system.",
+    "webserial": "Web Serial",
+    "webusb": "WebUSB",
+    "webbluetooth": "Web Bluetooth",
+    "secureContext": "Secure context"
+  },
+  "workstation": {
+    "title": "This workstation",
+    "text": "Device selection stays on this workstation.",
+    "active": "Active profile",
+    "baud": "Baud rate",
+    "browser_fallback": "Use browser printing if hardware is unavailable",
+    "profile": "Printer profile",
+    "use_default": "Use organization default"
+  },
+  "connections": {
+    "browser": "Browser printing",
+    "usb": "USB",
+    "serial": "Serial port",
+    "bluetooth": "Bluetooth SPP",
+    "network_bridge": "Local network bridge"
+  },
+  "connection_hint": {
+    "browser": "Uses the system print dialog on Windows and macOS.",
+    "usb": "Requires WebUSB and a compatible printer.",
+    "serial": "Requires a serial printer port and browser permission.",
+    "bluetooth": "Pair the printer in the operating system first; use an exposed serial port.",
+    "network_bridge": "A secure local bridge is required for raw network printing."
+  },
+  "paper": {
+    "58mm": "58 mm",
+    "80mm": "80 mm",
+    "a4": "A4",
+    "a5": "A5"
+  },
+  "strategies": {
+    "browser": "Browser",
+    "webusb": "WebUSB",
+    "webserial": "Web Serial",
+    "localbridge": "Secure local bridge"
+  },
+  "documents": {
+    "test": "Test",
+    "subscription_receipt": "Subscription receipt",
+    "invoice": "Invoice",
+    "sale": "Sale receipt"
+  },
+  "test": {
+    "footer": "Test only — no financial transaction",
+    "item": "Test item {{n}}",
+    "page_title": "Printer test page",
+    "receipt_title": "Printer test receipt"
+  },
+  "labels": {
+    "receipt_no": "Receipt no.",
+    "invoice_no": "Invoice no.",
+    "date": "Date",
+    "cashier": "Cashier",
+    "customer": "Customer",
+    "branch": "Branch",
+    "item": "Item",
+    "qty": "Qty",
+    "price": "Price",
+    "total": "Total",
+    "discount": "Discount",
+    "tax": "Tax",
+    "payment_method": "Payment method",
+    "received": "Received",
+    "change": "Change",
+    "balance": "Balance",
+    "phone": "Phone",
+    "tax_id": "Tax ID"
+  },
+  "errors": {
+    "printer_connect_failed": "Could not connect to the printer.",
+    "print_failed": "Printing failed. Retry printing the existing document."
+  },
+  "duplicate": "DUPLICATE — copy {{copy}}",
+  "printed": "Sent to print dialog or printer",
+  "printed_copy": "Copy sent for printing",
+  "bridge": {
+    "url": "Local bridge URL",
+    "token": "Bridge pairing token (this tab only)",
+    "printer": "Allowed printer ID"
+  }
+}

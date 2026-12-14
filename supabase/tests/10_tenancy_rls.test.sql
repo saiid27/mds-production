@@ -16,9 +16,11 @@ select tests.eq((select count(*) from public.profiles)::int, 4, 'profiles auto-c
 -- Alice creates organisation A, Bob creates organisation B.
 select tests.login(:alice::uuid);
 select public.create_organization('{"name":"Alpha SARL","industry":"retail","base_currency":"MRU","coa_template":"commerce","modules":["sales","inventory","pos"]}'::jsonb) as org_a \gset
+select tests.grant_access(:'org_a'::uuid);
 reset role;
 select tests.login(:bob::uuid);
 select public.create_organization('{"name":"Beta Services","industry":"services","base_currency":"MRU","coa_template":"services"}'::jsonb) as org_b \gset
+select tests.grant_access(:'org_b'::uuid);
 reset role;
 
 -- ---------------------------------------------------------------------------
@@ -154,8 +156,8 @@ select tests.throws(format($$select public.save_journal_entry('{"organization_id
 reset role;
 
 -- Platform administrators get NO implicit access to tenant financial data.
-insert into public.platform_admins (user_id) values (:carol::uuid);
-select tests.login(:carol::uuid);
+insert into public.platform_admins (user_id, role_id) select :carol::uuid, id from public.platform_roles where key = 'super_admin';
+select tests.login_mfa(:carol::uuid);
 select tests.eq((select count(*) from public.journal_entries where organization_id = :'org_b')::int, 0, 'platform admin cannot read tenant journals');
 select tests.eq((select count(*) from public.organizations where id = :'org_b')::int, 0, 'platform admin cannot read non-member organisation');
 reset role;

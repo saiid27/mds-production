@@ -1,0 +1,159 @@
+{
+  "title": "الطابعات",
+  "subtitle": "إعداد طابعات المؤسسة ومحطة العمل.",
+  "profiles": "ملفات الطابعات",
+  "add": "إضافة طابعة",
+  "edit": "تعديل الطابعة",
+  "all_branches": "جميع الفروع",
+  "empty": "لم تُضبط طابعة",
+  "empty_text": "أضف ملفًا لاختيار الورق وطريقة الاتصال.",
+  "delete_title": "حذف ملف الطابعة؟",
+  "density_hint": "كثافة الطباعة الحرارية من 1 إلى 8.",
+  "connected_to": "متصل بـ {{name}}",
+  "open_printers": "إعدادات الطابعات",
+  "physical_notice": "إرسال البيانات لا يؤكد خروج الورق. تحقق من الطابعة.",
+  "print": "طباعة",
+  "print_default": "الطباعة بالإعدادات الافتراضية",
+  "print_on": "طباعة على {{paper}}",
+  "render": {
+    "image": "عرض كصورة",
+    "text": "عرض كنص"
+  },
+  "render_hint": "تستخدم الإيصالات العربية الصور للحفاظ على تشكيل الأحرف.",
+  "reset_done": "أُعيد ضبط إعدادات المحطة",
+  "status": {
+    "connected": "متصل: {{name}}",
+    "not_connected": "غير متصل"
+  },
+  "types": {
+    "standard": "طابعة عادية",
+    "thermal": "طابعة حرارية"
+  },
+  "unsupported_browser": "المتصفح لا يدعم الاتصال المطلوب.",
+  "actions": {
+    "connect": "اتصال",
+    "disconnect": "قطع الاتصال",
+    "reset": "إعادة ضبط المحطة",
+    "test_page": "طباعة صفحة اختبار",
+    "test_receipt": "طباعة إيصال اختبار"
+  },
+  "fields": {
+    "branch": "الفرع",
+    "connection": "الاتصال",
+    "copies": "النسخ",
+    "density": "كثافة الطباعة",
+    "footer_message": "رسالة التذييل",
+    "is_default": "الطابعة الافتراضية",
+    "margin_mm": "الهامش (مم)",
+    "name": "اسم الطابعة",
+    "paper": "حجم الورق",
+    "printer_type": "نوع الطابعة",
+    "render_mode": "نمط العرض",
+    "auto_print": "طباعة تلقائية",
+    "open_cash_drawer": "فتح درج النقد",
+    "auto_cut": "قص الورق تلقائيًا",
+    "mark_duplicates": "تمييز النسخ المعاد طباعتها"
+  },
+  "history": {
+    "title": "سجل الطباعة",
+    "copy": "نسخة",
+    "date": "التاريخ",
+    "document": "المستند",
+    "empty": "لا توجد مهام طباعة",
+    "failed": "فشلت",
+    "reprint": "إعادة الطباعة",
+    "sent": "أُرسل إلى الطابعة",
+    "status": "الحالة",
+    "strategy": "طريقة الإرسال"
+  },
+  "hardware_title": "اتصال الجهاز",
+  "hardware_text": "اختر طابعتك الفعلية من نافذة أذونات المتصفح.",
+  "capabilities": {
+    "title": "قدرات المتصفح",
+    "text": "واجهات الأجهزة تختلف حسب المتصفح ونظام التشغيل.",
+    "bluetooth_note": "يتطلب Bluetooth SPP منفذًا تسلسليًا يتيحه النظام.",
+    "webserial": "Web Serial",
+    "webusb": "WebUSB",
+    "webbluetooth": "Web Bluetooth",
+    "secureContext": "سياق آمن"
+  },
+  "workstation": {
+    "title": "محطة العمل الحالية",
+    "text": "يُحفظ اختيار الجهاز في هذه المحطة.",
+    "active": "الملف النشط",
+    "baud": "سرعة الاتصال التسلسلي",
+    "browser_fallback": "استخدام طباعة المتصفح عند تعذر الجهاز",
+    "profile": "ملف الطابعة",
+    "use_default": "استخدام إعداد المؤسسة الافتراضي"
+  },
+  "connections": {
+    "browser": "طباعة المتصفح",
+    "usb": "USB",
+    "serial": "منفذ تسلسلي",
+    "bluetooth": "Bluetooth SPP",
+    "network_bridge": "جسر شبكة محلي"
+  },
+  "connection_hint": {
+    "browser": "يستخدم نافذة الطباعة في Windows وmacOS.",
+    "usb": "يتطلب WebUSB وطابعة متوافقة.",
+    "serial": "يتطلب منفذ طابعة تسلسليًا وإذن المتصفح.",
+    "bluetooth": "اقرن الطابعة بالنظام أولًا ثم استخدم منفذها التسلسلي.",
+    "network_bridge": "تتطلب الطباعة الشبكية المباشرة جسرًا محليًا آمنًا."
+  },
+  "paper": {
+    "58mm": "58 مم",
+    "80mm": "80 مم",
+    "a4": "A4",
+    "a5": "A5"
+  },
+  "strategies": {
+    "browser": "المتصفح",
+    "webusb": "WebUSB",
+    "webserial": "Web Serial",
+    "localbridge": "جسر محلي آمن"
+  },
+  "documents": {
+    "test": "اختبار",
+    "subscription_receipt": "إيصال اشتراك",
+    "invoice": "فاتورة",
+    "sale": "إيصال بيع"
+  },
+  "test": {
+    "footer": "اختبار فقط — دون معاملة مالية",
+    "item": "صنف اختبار {{n}}",
+    "page_title": "صفحة اختبار الطابعة",
+    "receipt_title": "إيصال اختبار الطابعة"
+  },
+  "labels": {
+    "receipt_no": "رقم الإيصال",
+    "invoice_no": "رقم الفاتورة",
+    "date": "التاريخ",
+    "cashier": "أمين الصندوق",
+    "customer": "العميل",
+    "branch": "الفرع",
+    "item": "الصنف",
+    "qty": "الكمية",
+    "price": "السعر",
+    "total": "الإجمالي",
+    "discount": "الخصم",
+    "tax": "الضريبة",
+    "payment_method": "وسيلة الدفع",
+    "received": "المستلم",
+    "change": "الباقي",
+    "balance": "الرصيد",
+    "phone": "الهاتف",
+    "tax_id": "الرقم الضريبي"
+  },
+  "errors": {
+    "printer_connect_failed": "تعذر الاتصال بالطابعة.",
+    "print_failed": "فشلت الطباعة. أعد طباعة المستند الموجود."
+  },
+  "duplicate": "نسخة مكررة — {{copy}}",
+  "printed": "أُرسل إلى نافذة الطباعة أو الطابعة",
+  "printed_copy": "أُرسلت النسخة للطباعة",
+  "bridge": {
+    "url": "رابط الجسر المحلي",
+    "token": "رمز اقتران الجسر (لهذا التبويب فقط)",
+    "printer": "معرف الطابعة المسموح"
+  }
+}

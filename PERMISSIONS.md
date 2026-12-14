@@ -166,3 +166,16 @@ organization:
 
 Permissions for modules that are not implemented yet (sales, inventory, payroll, …) exist in the
 catalogue so that roles can be prepared; they grant nothing until those modules ship.
+
+## Platform permissions
+
+Platform roles are independent of organization roles and require MFA (`aal2`).
+Fifteen codes cover dashboard viewing, merchant viewing/management, subscriptions,
+payment viewing/review, plans, payment methods, support, reports, audit, security,
+settings, administrator accounts and administrative roles. The full catalogue is
+`services/admin.ts` and `20261215000200_platform_administration.sql`.
+
+`platform.merchants.manage` also allows audited session revocation. Each RPC
+checks the current database role; role changes do not wait for JWT expiry.
+Tenant effective permissions additionally check active subscription state;
+restricted billing/support/read/export exceptions are explicit in migration 00300.

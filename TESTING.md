@@ -8,8 +8,8 @@
 | End-to-end | `npm run test:e2e` | Playwright on the production build (desktop + mobile) |
 | Everything except e2e | `npm run check` | |
 
-Current results (2026-12-14): 107 unit/component tests, 208 database assertions in
-4 suites plus the concurrency test, 29 Playwright tests (1 intentionally
+Current results (2026-12-14): 173 unit/component tests, 345 database assertions in
+6 suites plus the concurrency test, 29 Playwright tests (1 intentionally
 skipped on mobile) — all passing.
 
 ## Database tests (`supabase/tests`)
@@ -55,8 +55,28 @@ Install the browser once with `npx playwright install chromium`.
 
 ## Manual checks still required (need a Supabase instance)
 
-- Sign-up with e-mail confirmation, password reset, MFA enrolment and challenge
+- Phone signup with real SMS confirmation, password recovery, MFA enrolment and challenge
 - Logo upload and signed URLs (storage policies)
 - Full authenticated UI flows: onboarding → journal entry → approval → posting → reports, in all three languages
 - Printing reports to PDF in Arabic and French
 - PWA install and update prompt on Android/iOS
+
+## Business update verification
+
+`npm run test:bridge` starts the real HTTPS bridge against a temporary loopback
+printer socket. It checks Origin, authentication, printer allowlisting and raw
+byte delivery; it never represents a physical printer.
+
+`50_subscriptions_billing` covers subscriptions, administrator MFA/permissions,
+manual payment processing, expiry, support and print history. `60_session_revocation`
+covers authorization, MFA, reason, repeated calls, refresh/session deletion,
+unrelated user isolation, immediate JWT denial under RLS and fresh-session access.
+New component tests verify that each administrative page denies an unauthorized
+role without fetching its protected data. Phone form schemas accept registration
+without email and reject malformed phones, weak passwords and SMS codes.
+
+Playwright explicitly clears public Supabase variables for its build, so an
+ignored developer `.env.local` cannot accidentally point tests at a real backend.
+The production build is restored separately after browser tests. All hosted SMS,
+Storage, authenticated browser flows and actual Windows/macOS hardware checks are
+still outstanding; see BUSINESS_UPDATE_ACCEPTANCE.md.

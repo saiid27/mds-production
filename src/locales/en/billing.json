@@ -1,0 +1,177 @@
+{
+  "title": "Subscription and payments",
+  "subtitle": "Manage your subscription and submit payment evidence.",
+  "not_manager": "Only authorized members can manage billing.",
+  "state": {
+    "trial": "Trial",
+    "active": "Active",
+    "expired": "Expired",
+    "none": "No subscription",
+    "suspended": "Suspended",
+    "archived": "Archived"
+  },
+  "payment_status": {
+    "draft": "Draft",
+    "pending": "Awaiting review",
+    "under_review": "Under review",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled"
+  },
+  "banner": {
+    "renew": "Renew subscription",
+    "renew_now": "Renew now",
+    "subscribe": "Subscribe",
+    "trial": "Trial — {{days}} days remaining"
+  },
+  "fields": {
+    "amount": "Amount",
+    "days_left": "Days remaining",
+    "expires_at": "Expires",
+    "merchant": "Merchant",
+    "method": "Payment method",
+    "notes": "Notes",
+    "organization": "Organization",
+    "payment_date": "Payment date",
+    "plan": "Plan",
+    "proof": "Payment evidence",
+    "reference": "Transaction reference",
+    "sender_phone": "Sender phone",
+    "status": "Status",
+    "submitted_at": "Submitted"
+  },
+  "methods": {
+    "none": "No payment methods configured. Contact support.",
+    "qr_alt": "Payment QR code: {{name}}",
+    "recipient": "Recipient",
+    "recipient_account": "Recipient account",
+    "recipient_phone": "Recipient phone",
+    "title": "Payment instructions"
+  },
+  "notifications": {
+    "mark_read": "Mark as read",
+    "title": "Notifications",
+    "kinds": {
+      "payment_approved": "Payment approved",
+      "payment_rejected": "Payment rejected",
+      "subscription_extended": "Subscription extended",
+      "account_suspended": "Account suspended",
+      "account_restored": "Account restored",
+      "support_reply": "New support reply",
+      "plan_changed": "Subscription plan changed"
+    }
+  },
+  "paid": {
+    "open_requests": "Open requests: {{count}}",
+    "renew_title": "Renew your subscription",
+    "submit_payment": "Submit payment evidence",
+    "text": "Pay using a configured method and submit evidence for administrator review.",
+    "title": "Paid subscription"
+  },
+  "pay": {
+    "amount_hint": "Enter the amount actually paid.",
+    "back": "Back to billing",
+    "manual_notice": "Payment evidence requires manual administrator approval.",
+    "proof_hint": "Upload a clear payment receipt or transfer screenshot.",
+    "reference_invalid": "Enter a valid transaction reference.",
+    "step_method": "Payment method",
+    "step_plan": "Choose a plan",
+    "step_proof": "Payment evidence",
+    "submit": "Submit for review",
+    "subtitle": "Your subscription activates after payment approval.",
+    "success": "Payment evidence submitted",
+    "success_next": "An administrator will review your request.",
+    "title": "Submit payment",
+    "title_correct": "Correct payment request",
+    "unavailable_text": "Contact your organization owner or support.",
+    "unavailable_title": "Payment submission unavailable"
+  },
+  "plans": {
+    "choose": "Choose this plan",
+    "days": "{{count}} days",
+    "months": "{{count}} months",
+    "none": "No paid plans available",
+    "text": "Choose a plan, pay and submit your evidence.",
+    "title": "Available plans"
+  },
+  "receipts": {
+    "title": "Subscription receipts",
+    "document_title": "Subscription payment receipt",
+    "footer": "Thank you. Keep this receipt for your records."
+  },
+  "requests": {
+    "cancel": "Cancel request",
+    "cancel_text": "This request will no longer be reviewed.",
+    "cancel_title": "Cancel payment request?",
+    "cancelled": "Request cancelled",
+    "correct": "Correct and resubmit",
+    "empty": "No payment requests yet",
+    "title": "Payment requests"
+  },
+  "required": {
+    "ask_owner": "Ask your organization owner to renew.",
+    "data_safe": "Your financial records are preserved.",
+    "export": "Export available data",
+    "renew": "Renew subscription",
+    "support": "Contact support",
+    "suspended_text": "Contact support to review your account status.",
+    "suspended_title": "Account suspended",
+    "text": "An active subscription is required to access ERP features.",
+    "title": "Subscription required",
+    "upload_proof": "Submit payment evidence"
+  },
+  "support": {
+    "title": "Support",
+    "subtitle": "Contact the platform support team.",
+    "category": "Category",
+    "closed_notice": "This ticket is closed.",
+    "created": "Ticket created",
+    "email": "Email",
+    "empty": "No support tickets",
+    "empty_text": "Create a ticket to contact support.",
+    "hours": "Support hours",
+    "message": "Message",
+    "new": "New ticket",
+    "phone": "Phone",
+    "reply_placeholder": "Write your reply",
+    "select": "Select a ticket",
+    "select_text": "Choose a ticket to read the conversation.",
+    "send": "Send",
+    "staff": "Support team",
+    "subject": "Subject",
+    "use_tickets": "Use a support ticket",
+    "whatsapp": "WhatsApp",
+    "you": "You",
+    "status": {
+      "open": "Open",
+      "answered": "Answered",
+      "closed": "Closed"
+    },
+    "categories": {
+      "account": "Account",
+      "billing": "Billing",
+      "technical": "Technical",
+      "other": "Other"
+    }
+  },
+  "trial": {
+    "confirm_text": "Start your one-calendar-month free trial now?",
+    "confirm_title": "Start free trial",
+    "not_eligible": "This account is not eligible for a new trial.",
+    "owner_only": "Only the owner can start the trial.",
+    "start": "Start free trial",
+    "started": "Free trial started",
+    "text": "Try ERP features for one calendar month.",
+    "title": "One-month free trial",
+    "verify_phone_link": "Verify phone number",
+    "verify_phone_text": "Verify your phone number before starting a trial.",
+    "verify_phone_title": "Phone verification required"
+  },
+  "periods": {
+    "trial": "Trial",
+    "monthly": "Monthly",
+    "quarterly": "Quarterly",
+    "annual": "Annual",
+    "custom": "Custom"
+  }
+}

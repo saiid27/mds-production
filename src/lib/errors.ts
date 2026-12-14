@@ -20,10 +20,32 @@ const PG_CODES: Record<string, string> = {
   PGRST301: 'session_expired',
 }
 
+/** Supabase Auth (GoTrue) error codes → application error codes. */
+const AUTH_CODES: Record<string, string> = {
+  invalid_credentials: 'invalid_credentials',
+  phone_not_confirmed: 'phone_not_confirmed',
+  phone_exists: 'phone_already_registered',
+  user_already_exists: 'phone_already_registered',
+  otp_expired: 'otp_invalid',
+  otp_disabled: 'sms_unavailable',
+  sms_send_failed: 'sms_unavailable',
+  phone_provider_disabled: 'sms_unavailable',
+  over_sms_send_rate_limit: 'rate_limited',
+  over_request_rate_limit: 'rate_limited',
+  weak_password: 'weak_password',
+  same_password: 'same_password',
+  session_not_found: 'session_expired',
+  reauthentication_needed: 'session_expired',
+}
+
 export function errorCode(error: unknown): string {
   if (!error) return 'unknown'
   if (error instanceof Error && error.message === 'backend_not_configured') return 'backend_not_configured'
-  const e = error as PgLikeError
+  const e = error as PgLikeError & { name?: string; status?: number }
+  if (typeof e.name === 'string' && e.name.startsWith('Auth')) {
+    if (e.code && AUTH_CODES[e.code]) return AUTH_CODES[e.code]!
+    if (e.status === 429) return 'rate_limited'
+  }
   if (e.code === 'P0001' && e.message) return e.message
   if (e.code && PG_CODES[e.code]) return PG_CODES[e.code]!
   if (typeof e.message === 'string' && /^[a-z_]+$/.test(e.message)) return e.message

@@ -17,6 +17,12 @@ function page<T, K extends keyof T>(loader: () => Promise<T>, name: K) {
 const marketing = () => import('@/features/marketing/content-pages')
 const auth = () => import('@/features/auth/auth-pages')
 const reports = () => import('@/features/reports/report-pages')
+const billing = () => import('@/features/billing/billing-page')
+const adminMerchants = () => import('@/features/admin/admin-merchants-page')
+const adminPayments = () => import('@/features/admin/admin-payments-page')
+const adminCatalog = () => import('@/features/admin/admin-catalog-pages')
+const adminAccess = () => import('@/features/admin/admin-access-pages')
+const adminAudit = () => import('@/features/admin/admin-audit-page')
 
 export const router = createBrowserRouter([
   {
@@ -36,8 +42,11 @@ export const router = createBrowserRouter([
     ],
   },
   { path: 'login', element: page(auth, 'LoginPage') },
+  { path: 'login/email', element: page(auth, 'EmailLoginPage') },
   { path: 'register', element: page(auth, 'RegisterPage') },
+  { path: 'verify-phone', element: page(auth, 'VerifyPhonePage') },
   { path: 'forgot-password', element: page(auth, 'ForgotPasswordPage') },
+  { path: 'forgot-password/email', element: page(auth, 'EmailForgotPasswordPage') },
   { path: 'auth/reset-password', element: page(auth, 'ResetPasswordPage') },
   { path: 'auth/callback', element: page(auth, 'AuthCallbackPage') },
   { path: 'invite/:token', element: page(() => import('@/features/auth/accept-invitation-page'), 'AcceptInvitationPage') },
@@ -73,7 +82,34 @@ export const router = createBrowserRouter([
           { path: 'organization', element: page(() => import('@/features/organizations/organization-page'), 'OrganizationPage') },
           { path: 'audit', element: page(() => import('@/features/settings/audit-page'), 'AuditPage') },
           { path: 'settings', element: page(() => import('@/features/settings/settings-page'), 'SettingsPage') },
+          { path: 'settings/printers', element: page(() => import('@/features/printing/printers-page'), 'PrintersPage') },
+          { path: 'billing', element: page(billing, 'BillingPage') },
+          { path: 'billing/pay', element: page(() => import('@/features/billing/payment-page'), 'PaymentPage') },
+          { path: 'support', element: page(() => import('@/features/billing/support-page'), 'SupportPage') },
           { path: 'm/:module', element: page(() => import('@/features/common/planned-module-page'), 'PlannedModulePage') },
+          { path: '*', element: <NotFoundContent /> },
+        ],
+      },
+      // Platform administration: a separate application, authorised by
+      // platform roles + MFA in the database (never by this route alone).
+      {
+        path: 'admin',
+        element: page(() => import('@/features/admin/admin-layout'), 'AdminLayout'),
+        children: [
+          { index: true, element: page(() => import('@/features/admin/admin-dashboard-page'), 'AdminDashboardPage') },
+          { path: 'merchants', element: page(adminMerchants, 'MerchantsPage') },
+          { path: 'merchants/:orgId', element: page(adminMerchants, 'MerchantDetailPage') },
+          { path: 'payments', element: page(adminPayments, 'PaymentsPage') },
+          { path: 'payments/:id', element: page(adminPayments, 'PaymentDetailPage') },
+          { path: 'plans', element: page(adminCatalog, 'PlansPage') },
+          { path: 'payment-methods', element: page(adminCatalog, 'PaymentMethodsPage') },
+          { path: 'support', element: page(() => import('@/features/admin/admin-support-page'), 'AdminSupportPage') },
+          { path: 'reports', element: page(() => import('@/features/admin/admin-reports-page'), 'PlatformReportsPage') },
+          { path: 'audit', element: page(adminAudit, 'AdminAuditPage') },
+          { path: 'security', element: page(adminAudit, 'SecurityEventsPage') },
+          { path: 'admins', element: page(adminAccess, 'AdminsPage') },
+          { path: 'roles', element: page(adminAccess, 'AdminRolesPage') },
+          { path: 'settings', element: page(adminAccess, 'PlatformSettingsPage') },
           { path: '*', element: <NotFoundContent /> },
         ],
       },

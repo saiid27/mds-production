@@ -45,8 +45,11 @@
       "organization": "المؤسسة",
       "audit": "سجل التدقيق",
       "settings": "إعداداتي",
-      "help": "مركز المساعدة"
-    }
+      "help": "مركز المساعدة",
+      "billing": "الاشتراك",
+      "support": "الدعم"
+    },
+    "open_menu": "فتح القائمة"
   },
   "crumbs": {
     "label": "مسار التنقل",
@@ -195,7 +198,7 @@
   },
   "members": {
     "invite_title": "دعوة عضو",
-    "invite_hint": "يتم إنشاء رابط دعوة. شاركه بأمان مع الشخص؛ تنتهي صلاحيته بعد 7 أيام.",
+    "invite_hint": "ادعُ موظفًا برقم هاتفه وشاركه الرابط الناتج بأمان.",
     "invite": "دعوة",
     "role": "الدور",
     "roles": "الأدوار",
@@ -289,7 +292,15 @@
     "last_sign_in": "آخر تسجيل دخول: {{date}}",
     "sign_out_all": "تسجيل الخروج من جميع الأجهزة",
     "sign_out_all_text": "سيتم إغلاق جميع جلساتك النشطة بما فيها هذه الجلسة.",
-    "login_activity_note": "سجل تسجيل الدخول المفصل غير متاح بعد."
+    "login_activity_note": "سجل تسجيل الدخول المفصل غير متاح بعد.",
+    "phone_is_verified": "الهاتف موثّق",
+    "phone_new": "رقم الهاتف الجديد",
+    "phone_none": "لا يوجد رقم هاتف",
+    "phone_send_code": "إرسال رمز التحقق",
+    "phone_text": "تحقق من رقم هاتفك لتأمين حسابك.",
+    "phone_title": "رقم الهاتف",
+    "phone_unverified": "الهاتف غير موثّق",
+    "phone_verified": "تم التحقق من الهاتف"
   },
   "audit": {
     "title": "سجل التدقيق",
@@ -395,7 +406,8 @@
     "projects_manage": "إدارة المشاريع",
     "documents_view": "عرض المستندات",
     "documents_manage": "إدارة المستندات",
-    "ai_use": "استخدام MDS AI"
+    "ai_use": "استخدام MDS AI",
+    "printing_manage": "إعداد الطابعات والطباعة"
   },
   "permission_modules": {
     "organization": "المؤسسة",
@@ -413,7 +425,8 @@
     "budgets": "الميزانيات التقديرية",
     "projects": "المشاريع",
     "documents": "المستندات",
-    "ai": "MDS AI"
+    "ai": "MDS AI",
+    "hardware": "الأجهزة"
   },
   "countries": {
     "MR": "موريتانيا",

@@ -21,3 +21,12 @@ All notable changes to this project are documented here. The format follows
 ### Security
 - Write-path hardening: `organization_id` immutable on all tenant tables, column-level write grants, exchange rates through a validated RPC, HQ branch cannot be deactivated, logo path confined to the organization folder.
 - Strict Content-Security-Policy and security headers; open-redirect protection; CSV formula-injection protection; no published source maps.
+
+## Local business update — 2026-12-14
+
+Recovered the interrupted phone/billing/printing work without resetting changes.
+Completed administrative pages and ar/fr/en namespaces; added phone invitations,
+audited MFA-protected session revocation, and a token-authenticated loopback HTTPS
+print bridge for Windows/macOS/network ESC/POS output. Added permission, auth,
+translation, session-RLS and bridge tests. SMS delivery and physical hardware remain
+unverified. No hosted deployment or migration was performed.

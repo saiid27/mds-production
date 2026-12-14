@@ -65,9 +65,11 @@ export function OnboardingPage() {
   const form = useForm<Values>({
     resolver: zodResolver(schema) as never,
     defaultValues: {
-      name: '', industry: 'retail', country_code: 'MR', base_currency: 'MRU', fiscal_year_start_month: 1,
+      // Business name entered at registration (informational metadata).
+      name: typeof user?.user_metadata?.business_name === 'string' ? user.user_metadata.business_name.slice(0, 200) : '',
+      industry: 'retail', country_code: 'MR', base_currency: 'MRU', fiscal_year_start_month: 1,
       accounting_basis: 'accrual', coa_template: 'commerce', invoice_number_prefix: 'INV', require_journal_approval: false,
-      modules: INDUSTRY_PRESETS.retail.modules, email: '', phone: '',
+      modules: INDUSTRY_PRESETS.retail.modules, email: '', phone: user?.phone ? `+${user.phone.replace(/^\+/, '')}` : '',
     },
   })
   const fe = form.formState.errors
@@ -104,7 +106,8 @@ export function OnboardingPage() {
         }
       }
       await queryClient.invalidateQueries()
-      navigate('/app', { replace: true })
+      // New organisations start without access: choose the free trial or a paid plan.
+      navigate('/app/billing', { replace: true })
     } catch (e) {
       setError(errorMessage(e, t))
     }

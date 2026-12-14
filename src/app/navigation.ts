@@ -1,5 +1,5 @@
 import {
-  BarChart3, Banknote, BookOpen, Boxes, Briefcase, Building2, Calculator, ClipboardList, Factory, FileText, FolderKanban,
+  BarChart3, Banknote, BookOpen, CreditCard, LifeBuoy, Boxes, Briefcase, Building2, Calculator, ClipboardList, Factory, FileText, FolderKanban,
   HandCoins, HelpCircle, Landmark, LayoutDashboard, Bell, Package, PiggyBank, Receipt, Scale, Settings, ShoppingBag,
   ShoppingCart, Sparkles, Store, Truck, UserCog, Users, Wallet, Warehouse, type LucideIcon,
 } from 'lucide-react'
@@ -70,6 +70,8 @@ export const NAVIGATION: NavGroup[] = [
     items: [
       { key: 'notifications', path: '/app/m/notifications', icon: Bell, status: 'planned', phase: 8 },
       { key: 'organization', path: '/app/organization', icon: UserCog, status: 'available' },
+      { key: 'billing', path: '/app/billing', icon: CreditCard, status: 'available' },
+      { key: 'support', path: '/app/support', icon: LifeBuoy, status: 'available' },
       { key: 'audit', path: '/app/audit', icon: ClipboardList, permission: 'audit.view', status: 'available' },
       { key: 'settings', path: '/app/settings', icon: Settings, status: 'available' },
       { key: 'help', path: '/help', icon: HelpCircle, status: 'available' },
@@ -87,3 +89,15 @@ export const ACCOUNTING_TABS = [
   { key: 'rates', path: '/app/accounting/rates', icon: Banknote },
   { key: 'settings', path: '/app/accounting/settings', icon: Settings },
 ] as const
+
+/**
+ * Paths that stay reachable when the organisation has no active trial or
+ * subscription (or is suspended): account settings, subscription, payment
+ * requests, support, and read-only reports for data export. The database
+ * enforces the same restriction on every write.
+ */
+export const RESTRICTED_ALLOWED_PATHS = ['/app/billing', '/app/support', '/app/settings', '/app/reports'] as const
+
+export function isAllowedWhileRestricted(pathname: string): boolean {
+  return RESTRICTED_ALLOWED_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`))
+}

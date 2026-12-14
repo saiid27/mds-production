@@ -14,8 +14,8 @@ Legend: ✅ complete and tested · 🟡 partial · ⏳ pending
 | --- | --- |
 | `npm run lint` | ✅ 0 problems |
 | `npm run typecheck` | ✅ |
-| `npm test` (Vitest) | ✅ 107 tests |
-| `npm run db:test` (PostgreSQL 18, migrations + SQL suites) | ✅ 208 assertions, 4 suites + concurrency test |
+| `npm test` (Vitest) | ✅ 173 tests |
+| `npm run db:test` (PostgreSQL 18, migrations + SQL suites) | ✅ 345 assertions, 6 suites + concurrency test |
 | `npm run test:e2e` (Playwright, desktop + mobile) | ✅ 29 passed, 1 skipped by design |
 | `npm run build` | ✅ |
 
@@ -27,19 +27,19 @@ Legend: ✅ complete and tested · 🟡 partial · ⏳ pending
 | Design system, light/dark theme, responsive layout | ✅ | Radix-based components, brand tokens, print styles |
 | i18n ar/fr/en with RTL | ✅ | 7 namespaces; parity, placeholder and coverage tests |
 | Supabase Auth: sign-up with confirmation, sign-in, reset, callback | ✅ | Needs manual verification on a Supabase instance |
-| TOTP MFA enrolment, password change, global sign-out | ✅ | MFA optional (not enforced per role) |
+| TOTP MFA enrolment, password change, global sign-out | ✅ | MFA enforced for platform administrators; optional for organization users |
 | Organizations, settings, onboarding wizard with industry presets | ✅ | 19 industries, 5 chart templates |
 | Branches (HQ + additional), branch switcher, branch-scoped roles | ✅ | |
 | RBAC: 47 permissions, 14 seeded roles + owner + platform admin, custom roles, escalation guards | ✅ | See [PERMISSIONS.md](PERMISSIONS.md) |
-| Invitations (hashed token, e-mail bound, expiry) | 🟡 | Link must be shared manually — no e-mail delivery yet |
+| Invitations (hashed token, verified phone/email bound, expiry) | 🟡 | Phone-bound links shared manually; delivery is not automated |
 | Row Level Security and tenant isolation | ✅ | Plus composite FKs, immutable tenant key, column grants |
 | Audit trail (append-only) + viewer | ✅ | No CSV export of the audit log yet |
 | Organization files (logo) in private storage | 🟡 | Policies not testable in the local harness |
 | Public website and draft legal pages | ✅ | Legal pages are drafts; prices provisional |
 | PWA (installable shell, update prompt, local drafts) | ✅ | Offline posting intentionally unsupported |
 | Departments | 🟡 | Table, RLS and journal dimension exist; no management UI |
-| Platform administration UI | ⏳ | Phase 9 |
-| Subscriptions / billing | ⏳ | Phase 9 — no payment processing exists |
+| Platform administration UI | 🟡 | Pages implemented, local permission tests; hosted MFA/flows need staging checks |
+| Subscriptions / billing | 🟡 | Trial/manual evidence approval implemented and locally tested; hosted verification pending |
 
 ## Phase 2 — Accounting engine
 
@@ -65,7 +65,7 @@ Legend: ✅ complete and tested · 🟡 partial · ⏳ pending
 
 ## Phases 3–9
 
-All ⏳ — see [ROADMAP.md](ROADMAP.md). Navigation shows these modules as
+Phases 3–8 remain ⏳. Phase 9 subscription/administration code is locally implemented; integration validation remains pending. See [ROADMAP.md](ROADMAP.md). Navigation shows these modules as
 **planned** with their phase; their pages state that they are unavailable and
 show no placeholder data.
 
@@ -94,3 +94,12 @@ show no placeholder data.
    opening-balance date, or sub-ledger opening documents).
 3. Phase 3: customers/suppliers sub-ledgers, invoices and payments posting to
    control accounts through the engine.
+
+## Business update — local only
+
+See CHECKPOINT_BUSINESS_UPDATE.md for exact scope and verification. Printer
+profiles, HTML/ESC-POS receipts and an authenticated local bridge are implemented.
+SMS provider selection is pending (user has not selected a provider); actual SMS
+and hardware communication are unverified. No hosted migrations, GitHub push or
+production deployment was performed. Phase 3 and Phase 4 have not passed acceptance
+and are not reported as implemented.

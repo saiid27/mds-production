@@ -13,7 +13,7 @@ Status legend: ✅ done · 🟡 partial · ⏳ planned. Details in
 | 6 | HR and payroll | ⏳ |
 | 7 | Industry packs: manufacturing, restaurant, pharmacy, healthcare, distribution, construction, education, transportation, non-profit | ⏳ |
 | 8 | MDS AI (Edge Function; explanations and suggestions, never autonomous posting), documents and attachments, notifications | ⏳ |
-| 9 | Subscriptions and billing, platform administration, performance hardening, professional security and accounting validation, production launch | ⏳ |
+| 9 | Subscriptions and billing, platform administration, performance hardening, professional security and accounting validation, production launch | 🟡 Business-update code implemented locally; hosted validation and launch pending |
 
 Within phase 2, still to do: cash-flow statement, realised/unrealised FX
 differences, recurring entries, attachments on entries, XLSX/PDF file export.
