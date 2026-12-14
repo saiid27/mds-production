@@ -1,0 +1,72 @@
+{
+  "title": "Financial reports",
+  "subtitle": "Generated on the server from posted entries only, in your base currency.",
+  "trial_balance": {
+    "title": "Trial balance",
+    "description": "Opening, movements and closing balance per account.",
+    "exclude_closing": "Exclude year-end closing entries",
+    "balanced": "Debits equal credits.",
+    "unbalanced": "Debits and credits differ — run the integrity check."
+  },
+  "income_statement": {
+    "title": "Income statement",
+    "description": "Revenue, expenses and net result for a period.",
+    "gross_profit": "Gross profit"
+  },
+  "balance_sheet": {
+    "title": "Balance sheet",
+    "description": "Assets, liabilities and equity at a date.",
+    "total_assets": "Total assets",
+    "total_liabilities_equity": "Total liabilities and equity",
+    "balanced": "Assets equal liabilities plus equity.",
+    "unbalanced": "The balance sheet does not balance — run the integrity check."
+  },
+  "general_ledger": {
+    "title": "General ledger",
+    "description": "Every posted movement of an account with running balance.",
+    "choose": "Choose an account to display its ledger."
+  },
+  "upcoming_title": "Coming next",
+  "upcoming_text": "Cash-flow statement, aged receivables/payables, tax reports and Excel/PDF files are planned. Use print → “Save as PDF” and CSV export meanwhile.",
+  "no_data": "No posted entries for these filters.",
+  "as_of": "As of {{date}}",
+  "as_of_label": "As of",
+  "print_pdf": "Print / PDF",
+  "consolidated": "All branches (consolidated)",
+  "currency": "Currency",
+  "generated_at": "Generated {{date}}",
+  "opening": "Opening",
+  "movement": "Movements",
+  "closing": "Closing",
+  "opening_debit": "Opening debit",
+  "opening_credit": "Opening credit",
+  "period_debit": "Period debit",
+  "period_credit": "Period credit",
+  "closing_debit": "Closing debit",
+  "closing_credit": "Closing credit",
+  "opening_balance": "Opening balance",
+  "closing_balance": "Closing balance",
+  "balance": "Balance",
+  "current_period": "Current period",
+  "previous_period": "Previous period",
+  "compare_previous": "Compare with previous period",
+  "compare_prior_year": "Compare with {{date}}",
+  "section": "Section",
+  "total_of": "Total {{section}}",
+  "net_profit": "Net profit",
+  "net_loss": "Net loss",
+  "net_result": "Net result",
+  "current_earnings": "Current year result (not yet closed)",
+  "sections": {
+    "operating_revenue": "Operating revenue",
+    "cost_of_sales": "Cost of sales",
+    "operating_expenses": "Operating expenses",
+    "other_income": "Other income",
+    "other_expenses": "Other expenses",
+    "current_assets": "Current assets",
+    "non_current_assets": "Non-current assets",
+    "current_liabilities": "Current liabilities",
+    "non_current_liabilities": "Non-current liabilities",
+    "equity": "Equity"
+  }
+}

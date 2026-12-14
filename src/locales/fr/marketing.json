@@ -1,0 +1,472 @@
+{
+  "nav": {
+    "label": "Navigation du site",
+    "features": "Fonctionnalités",
+    "solutions": "Solutions",
+    "industries": "Secteurs",
+    "pricing": "Tarifs",
+    "about": "À propos",
+    "contact": "Contact",
+    "faq": "FAQ",
+    "help": "Aide",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "login": "Connexion",
+    "register": "Commencer",
+    "open_app": "Ouvrir l'application"
+  },
+  "footer": {
+    "product": "Produit",
+    "company": "Société",
+    "resources": "Ressources",
+    "legal": "Mentions",
+    "rights": "Tous droits réservés."
+  },
+  "hero": {
+    "badge": "Comptabilité et ERP pour la Mauritanie et au-delà",
+    "title": "Comptabilité intelligente. Contrôle total.",
+    "subtitle": "Une plateforme multilingue et multidevise bâtie sur un moteur de partie double rigoureux — de la première écriture à la gestion multi-succursales.",
+    "points": [
+      "Arabe, français et anglais, avec prise en charge complète de la droite à gauche",
+      "Devise MRU avec USD, EUR, XOF, MAD et GBP",
+      "Rôles, approbations et journal d'audit inaltérable"
+    ],
+    "preview_badge": "Illustration",
+    "preview_label": "Aperçu illustratif de l'interface — aucune donnée réelle"
+  },
+  "cta": {
+    "start": "Créer un compte",
+    "explore": "Découvrir les fonctionnalités",
+    "title": "Bâtissez votre comptabilité sur des bases solides",
+    "subtitle": "Créez votre organisation en quelques minutes. Plan comptable et exercice sont préparés automatiquement."
+  },
+  "home": {
+    "intro": {
+      "eyebrow": "Une seule plateforme",
+      "title": "La comptabilité d'abord, le reste de votre activité ensuite",
+      "subtitle": "Chaque module alimente le même grand livre : vos rapports concordent toujours."
+    },
+    "accounting": {
+      "eyebrow": "Comptabilité",
+      "title": "Un grand livre fiable",
+      "items": [
+        {
+          "title": "Partie double",
+          "text": "L'équilibre des écritures est imposé par la base de données, pas seulement par l'écran."
+        },
+        {
+          "title": "Écritures immuables",
+          "text": "Une écriture comptabilisée ne se modifie jamais : on la contrepasse."
+        },
+        {
+          "title": "Périodes et clôture",
+          "text": "Clôturez périodes et exercice, rouvrez avec traçabilité complète."
+        },
+        {
+          "title": "Rapports essentiels",
+          "text": "Balance, grand livre, compte de résultat et bilan."
+        }
+      ]
+    },
+    "commerce": {
+      "eyebrow": "Commerce",
+      "title": "Ventes, achats et stocks (prévu)",
+      "items": [
+        {
+          "title": "Facturation",
+          "text": "Devis, factures, avoirs et encaissements — prévu en phase 3."
+        },
+        {
+          "title": "Achats",
+          "text": "Commandes, factures fournisseurs et paiements — prévu en phase 3."
+        },
+        {
+          "title": "Stocks et caisse",
+          "text": "Stocks multi-entrepôts et point de vente — prévu en phase 4."
+        }
+      ]
+    },
+    "business": {
+      "eyebrow": "Organisation",
+      "title": "Pensé pour les équipes",
+      "items": [
+        {
+          "title": "Multi-organisation",
+          "text": "Les données de chaque organisation sont isolées au niveau de la base."
+        },
+        {
+          "title": "Succursales",
+          "text": "Suivez chaque succursale ou la vue consolidée."
+        },
+        {
+          "title": "Rôles et approbations",
+          "text": "Quatorze rôles prêts à l’emploi, rôles personnalisés et double validation."
+        }
+      ]
+    },
+    "security": {
+      "title": "Sécurité dès la conception",
+      "items": [
+        "Sécurité au niveau des lignes sur chaque table financière",
+        "Totaux et soldes calculés par le serveur",
+        "Authentification à deux facteurs en option",
+        "Journal d'audit en ajout seul"
+      ]
+    },
+    "ai": {
+      "title": "MDS AI",
+      "text": "Un assistant pour expliquer vos rapports et suggérer des écritures — toujours soumis à votre validation, sans jamais comptabiliser seul.",
+      "note": "Prévu en phase 8."
+    }
+  },
+  "features": {
+    "title": "Fonctionnalités",
+    "subtitle": "Ce qui est disponible aujourd'hui et ce qui arrive.",
+    "availability_title": "Disponibilité transparente",
+    "availability_text": "Les éléments « prévus » ne sont pas encore utilisables. Consultez le centre d'aide pour l'état de chaque module.",
+    "groups": [
+      {
+        "title": "Disponible",
+        "items": [
+          {
+            "title": "Plan comptable",
+            "text": "Modèles par secteur, intitulés trilingues, comptes de regroupement et collectifs."
+          },
+          {
+            "title": "Écritures",
+            "text": "Brouillons, circuit d’approbation, comptabilisation, contrepassation et duplication."
+          },
+          {
+            "title": "Multidevise",
+            "text": "Écritures en devises converties dans votre devise de base."
+          },
+          {
+            "title": "Rapports financiers",
+            "text": "Balance, grand livre, compte de résultat, bilan ; impression et CSV."
+          },
+          {
+            "title": "Administration",
+            "text": "Membres, invitations, rôles, succursales et modules."
+          }
+        ]
+      },
+      {
+        "title": "Prévu",
+        "items": [
+          {
+            "title": "Ventes et achats",
+            "text": "Phase 3"
+          },
+          {
+            "title": "Stocks et caisse",
+            "text": "Phase 4"
+          },
+          {
+            "title": "Banques, budgets, immobilisations, projets",
+            "text": "Phase 5"
+          },
+          {
+            "title": "RH et paie",
+            "text": "Phase 6"
+          },
+          {
+            "title": "MDS AI et documents",
+            "text": "Phase 8"
+          }
+        ]
+      }
+    ]
+  },
+  "solutions": {
+    "title": "Solutions",
+    "subtitle": "De l'indépendant à l'entreprise multi-succursales.",
+    "items": [
+      {
+        "title": "Petites entreprises",
+        "text": "Une comptabilité propre dès le premier jour avec un plan comptable prêt."
+      },
+      {
+        "title": "Cabinets comptables",
+        "text": "Gérez plusieurs organisations clientes depuis un seul compte."
+      },
+      {
+        "title": "Entreprises multi-sites",
+        "text": "Accès par succursale et rapports consolidés."
+      },
+      {
+        "title": "Associations",
+        "text": "Un modèle de plan comptable dédié."
+      }
+    ]
+  },
+  "industries": {
+    "eyebrow": "Secteurs",
+    "title": "Adapté à votre activité",
+    "subtitle": "Votre secteur présélectionne modules et plan comptable ; tout reste ajustable.",
+    "list": [
+      {
+        "key": "retail",
+        "title": "Commerce et supermarchés",
+        "text": "Plan comptable commerce ; stocks et caisse prévus."
+      },
+      {
+        "key": "wholesale",
+        "title": "Gros et distribution",
+        "text": "Suivi multi-succursales ; achats prévus."
+      },
+      {
+        "key": "restaurant",
+        "title": "Restaurants et cafés",
+        "text": "Suivi du coût des ventes et des charges."
+      },
+      {
+        "key": "pharmacy",
+        "title": "Pharmacies",
+        "text": "Modèle commerce ; suivi des lots prévu."
+      },
+      {
+        "key": "healthcare",
+        "title": "Cliniques et santé",
+        "text": "Modèle services avec centres de coût."
+      },
+      {
+        "key": "construction",
+        "title": "BTP",
+        "text": "Centres de coût ; suivi par projet prévu."
+      },
+      {
+        "key": "services",
+        "title": "Services et indépendants",
+        "text": "Une configuration légère centrée sur produits et charges."
+      },
+      {
+        "key": "nonprofit",
+        "title": "Associations et ONG",
+        "text": "Modèle dédié ; budgets prévus."
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Tarifs",
+    "title": "Des tarifs simples",
+    "subtitle": "Prix en MRU par mois.",
+    "provisional": "Tarifs provisoires, à titre indicatif. L'abonnement et le paiement en ligne ne sont pas encore disponibles ; aucun paiement n'est encaissé.",
+    "plans": [
+      {
+        "key": "starter",
+        "name": "Découverte",
+        "price": "0 MRU",
+        "period": "/ mois",
+        "description": "Pour démarrer",
+        "features": [
+          "1 organisation",
+          "2 utilisateurs",
+          "Comptabilité et rapports essentiels"
+        ]
+      },
+      {
+        "key": "business",
+        "name": "Business",
+        "price": "500 MRU",
+        "period": "/ mois",
+        "description": "Pour les petites équipes",
+        "features": [
+          "5 utilisateurs",
+          "Circuit d'approbation",
+          "Multidevise"
+        ]
+      },
+      {
+        "key": "professional",
+        "name": "Professionnel",
+        "price": "1 500 MRU",
+        "period": "/ mois",
+        "description": "Pour les entreprises en croissance",
+        "highlighted": true,
+        "features": [
+          "20 utilisateurs",
+          "Plusieurs succursales",
+          "Rôles personnalisés"
+        ]
+      },
+      {
+        "key": "enterprise",
+        "name": "Entreprise",
+        "price": "Dès 5 000 MRU",
+        "period": "/ mois",
+        "description": "Pour les grandes structures",
+        "features": [
+          "Utilisateurs illimités",
+          "Plusieurs organisations",
+          "Accompagnement à la mise en place"
+        ]
+      }
+    ]
+  },
+  "about": {
+    "title": "À propos de MDS ERP",
+    "subtitle": "Comptabilité intelligente. Contrôle total.",
+    "paragraphs": [
+      "MDS ERP Production est une plateforme de comptabilité et de gestion pensée pour les entreprises mauritaniennes et conçue pour un usage international.",
+      "Nous partons d’un noyau comptable rigoureux et ajoutons les modules métier par étapes."
+    ],
+    "values": [
+      {
+        "title": "Exactitude",
+        "text": "Calcul décimal exact et validation côté serveur."
+      },
+      {
+        "title": "Transparence",
+        "text": "État clair de chaque module ; rien de simulé."
+      },
+      {
+        "title": "Sécurité",
+        "text": "Isolation des organisations et moindre privilège."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Des questions sur la plateforme ? Écrivez-nous.",
+    "email_title": "E-mail",
+    "email_unconfigured": "L'adresse de contact n'est pas encore configurée pour ce déploiement.",
+    "location_title": "Localisation",
+    "location_text": "Nouakchott, Mauritanie"
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "items": [
+      {
+        "q": "Quelles devises sont prises en charge ?",
+        "a": "MRU, l’ancienne MRO (10 MRO = 1 MRU), USD, EUR, XOF, MAD et GBP."
+      },
+      {
+        "q": "Peut-on modifier une écriture comptabilisée ?",
+        "a": "Non. Elles sont immuables ; on les corrige par contrepassation, ce qui conserve un historique complet."
+      },
+      {
+        "q": "Fonctionne-t-il hors ligne ?",
+        "a": "L’application s’ouvre hors ligne et garde vos brouillons sur l’appareil. La comptabilisation exige une connexion pour la validation serveur."
+      },
+      {
+        "q": "Est-il conforme à mon référentiel comptable national ?",
+        "a": "Les modèles de plan comptable sont des points de départ génériques. Faites valider votre paramétrage par un comptable qualifié."
+      },
+      {
+        "q": "Qui peut voir mes données ?",
+        "a": "Seuls les membres de votre organisation, selon leurs rôles. L’isolation est imposée par la base de données."
+      }
+    ]
+  },
+  "help": {
+    "title": "Centre d'aide",
+    "subtitle": "Prise en main et état des modules.",
+    "status_title": "État des modules",
+    "status_subtitle": "Ce que vous pouvez utiliser aujourd'hui.",
+    "topics": [
+      {
+        "title": "Premiers pas",
+        "steps": [
+          "Créez votre compte et confirmez votre e-mail.",
+          "Créez votre organisation et choisissez votre secteur.",
+          "Vérifiez le plan comptable.",
+          "Saisissez vos soldes d’ouverture dans une écriture « Soldes d’ouverture »."
+        ]
+      },
+      {
+        "title": "Saisir une écriture",
+        "steps": [
+          "Ouvrez Comptabilité → Nouvelle écriture.",
+          "Ajoutez au moins deux lignes avec débits égaux aux crédits.",
+          "Enregistrez en brouillon, soumettez ou comptabilisez directement si autorisé."
+        ]
+      },
+      {
+        "title": "Inviter votre équipe",
+        "steps": [
+          "Ouvrez Organisation → Membres.",
+          "Saisissez un e-mail et un rôle, puis partagez le lien généré."
+        ]
+      }
+    ],
+    "status": [
+      {
+        "module": "Noyau comptable",
+        "status": "available",
+        "phase": "1–2"
+      },
+      {
+        "module": "Rapports financiers",
+        "status": "available",
+        "phase": "2"
+      },
+      {
+        "module": "Ventes, achats, dépenses, trésorerie",
+        "status": "planned",
+        "phase": "3"
+      },
+      {
+        "module": "Stocks et caisse",
+        "status": "planned",
+        "phase": "4"
+      },
+      {
+        "module": "Banques, taxes, budgets, immobilisations, projets",
+        "status": "planned",
+        "phase": "5"
+      },
+      {
+        "module": "RH et paie",
+        "status": "planned",
+        "phase": "6"
+      },
+      {
+        "module": "MDS AI, documents, notifications",
+        "status": "planned",
+        "phase": "8"
+      }
+    ]
+  },
+  "legal": {
+    "draft_title": "Document provisoire",
+    "draft_text": "Ce texte est un projet en attente de validation juridique et n'a pas encore de valeur contractuelle."
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "sections": [
+      {
+        "title": "Données traitées",
+        "text": "Données de compte (nom, e-mail, téléphone facultatif) et les données de gestion que vous saisissez."
+      },
+      {
+        "title": "Finalité",
+        "text": "Fournir le service, sécuriser votre compte et tracer les actions sensibles."
+      },
+      {
+        "title": "Accès",
+        "text": "Les données de votre organisation ne sont visibles que par ses membres, selon leurs rôles."
+      },
+      {
+        "title": "Vos droits",
+        "text": "Contactez-nous pour accéder à vos données, les corriger ou les supprimer."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Conditions d'utilisation",
+    "sections": [
+      {
+        "title": "Service",
+        "text": "MDS ERP Production est un outil logiciel ; il ne remplace pas un conseil comptable ou fiscal professionnel."
+      },
+      {
+        "title": "Vos responsabilités",
+        "text": "Vous êtes responsable de l’exactitude des données saisies et des accès de vos utilisateurs."
+      },
+      {
+        "title": "Disponibilité",
+        "text": "Les fonctionnalités prévues ne font pas partie du service actuel."
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "التقارير المالية",
+  "subtitle": "تُحسب على الخادم من القيود المرحّلة فقط وبالعملة الأساسية.",
+  "trial_balance": {
+    "title": "ميزان المراجعة",
+    "description": "الأرصدة الافتتاحية والحركات والأرصدة الختامية لكل حساب.",
+    "exclude_closing": "استبعاد قيود الإقفال",
+    "balanced": "المدين يساوي الدائن.",
+    "unbalanced": "المدين لا يساوي الدائن — شغّل فحص السلامة."
+  },
+  "income_statement": {
+    "title": "قائمة الدخل",
+    "description": "الإيرادات والمصروفات وصافي النتيجة لفترة.",
+    "gross_profit": "إجمالي الربح"
+  },
+  "balance_sheet": {
+    "title": "الميزانية العمومية",
+    "description": "الأصول والخصوم وحقوق الملكية في تاريخ معين.",
+    "total_assets": "إجمالي الأصول",
+    "total_liabilities_equity": "إجمالي الخصوم وحقوق الملكية",
+    "balanced": "الأصول تساوي الخصوم مضافًا إليها حقوق الملكية.",
+    "unbalanced": "الميزانية غير متوازنة — شغّل فحص السلامة."
+  },
+  "general_ledger": {
+    "title": "دفتر الأستاذ العام",
+    "description": "كل حركات الحساب المرحّلة مع الرصيد التراكمي.",
+    "choose": "اختر حسابًا لعرض دفتره."
+  },
+  "upcoming_title": "قريبًا",
+  "upcoming_text": "قائمة التدفقات النقدية وأعمار الذمم والتقارير الضريبية وملفات Excel/PDF مخططة. استخدم حاليًا الطباعة ← \"حفظ كـ PDF\" وتصدير CSV.",
+  "no_data": "لا توجد قيود مرحّلة لهذه المعايير.",
+  "as_of": "في {{date}}",
+  "as_of_label": "في تاريخ",
+  "print_pdf": "طباعة / PDF",
+  "consolidated": "كل الفروع (موحّد)",
+  "currency": "العملة",
+  "generated_at": "أُنشئ في {{date}}",
+  "opening": "افتتاحي",
+  "movement": "الحركات",
+  "closing": "ختامي",
+  "opening_debit": "مدين افتتاحي",
+  "opening_credit": "دائن افتتاحي",
+  "period_debit": "مدين الفترة",
+  "period_credit": "دائن الفترة",
+  "closing_debit": "مدين ختامي",
+  "closing_credit": "دائن ختامي",
+  "opening_balance": "الرصيد الافتتاحي",
+  "closing_balance": "الرصيد الختامي",
+  "balance": "الرصيد",
+  "current_period": "الفترة الحالية",
+  "previous_period": "الفترة السابقة",
+  "compare_previous": "مقارنة بالفترة السابقة",
+  "compare_prior_year": "مقارنة بتاريخ {{date}}",
+  "section": "القسم",
+  "total_of": "إجمالي {{section}}",
+  "net_profit": "صافي الربح",
+  "net_loss": "صافي الخسارة",
+  "net_result": "صافي النتيجة",
+  "current_earnings": "نتيجة السنة الحالية (غير مقفلة)",
+  "sections": {
+    "operating_revenue": "إيرادات التشغيل",
+    "cost_of_sales": "تكلفة المبيعات",
+    "operating_expenses": "مصروفات التشغيل",
+    "other_income": "إيرادات أخرى",
+    "other_expenses": "مصروفات أخرى",
+    "current_assets": "الأصول المتداولة",
+    "non_current_assets": "الأصول غير المتداولة",
+    "current_liabilities": "الخصوم المتداولة",
+    "non_current_liabilities": "الخصوم غير المتداولة",
+    "equity": "حقوق الملكية"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Rapports financiers",
+  "subtitle": "Calculés par le serveur à partir des seules écritures comptabilisées, en devise de base.",
+  "trial_balance": {
+    "title": "Balance générale",
+    "description": "Soldes initiaux, mouvements et soldes finaux par compte.",
+    "exclude_closing": "Exclure les écritures de clôture",
+    "balanced": "Débits et crédits sont égaux.",
+    "unbalanced": "Débits et crédits diffèrent — lancez le contrôle d'intégrité."
+  },
+  "income_statement": {
+    "title": "Compte de résultat",
+    "description": "Produits, charges et résultat net sur une période.",
+    "gross_profit": "Marge brute"
+  },
+  "balance_sheet": {
+    "title": "Bilan",
+    "description": "Actif, passif et capitaux propres à une date.",
+    "total_assets": "Total de l'actif",
+    "total_liabilities_equity": "Total du passif et des capitaux propres",
+    "balanced": "Actif = passif + capitaux propres.",
+    "unbalanced": "Le bilan n'est pas équilibré — lancez le contrôle d'intégrité."
+  },
+  "general_ledger": {
+    "title": "Grand livre",
+    "description": "Tous les mouvements d’un compte avec solde progressif.",
+    "choose": "Choisissez un compte pour afficher son grand livre."
+  },
+  "upcoming_title": "Prochainement",
+  "upcoming_text": "Tableau des flux de trésorerie, balances âgées, rapports fiscaux et fichiers Excel/PDF sont prévus. En attendant, utilisez Imprimer → « Enregistrer en PDF » et l’export CSV.",
+  "no_data": "Aucune écriture comptabilisée pour ces filtres.",
+  "as_of": "Au {{date}}",
+  "as_of_label": "Au",
+  "print_pdf": "Imprimer / PDF",
+  "consolidated": "Toutes succursales (consolidé)",
+  "currency": "Devise",
+  "generated_at": "Généré le {{date}}",
+  "opening": "Solde initial",
+  "movement": "Mouvements",
+  "closing": "Solde final",
+  "opening_debit": "Débit initial",
+  "opening_credit": "Crédit initial",
+  "period_debit": "Débit période",
+  "period_credit": "Crédit période",
+  "closing_debit": "Débit final",
+  "closing_credit": "Crédit final",
+  "opening_balance": "Solde initial",
+  "closing_balance": "Solde final",
+  "balance": "Solde",
+  "current_period": "Période",
+  "previous_period": "Période précédente",
+  "compare_previous": "Comparer à la période précédente",
+  "compare_prior_year": "Comparer au {{date}}",
+  "section": "Rubrique",
+  "total_of": "Total {{section}}",
+  "net_profit": "Bénéfice net",
+  "net_loss": "Perte nette",
+  "net_result": "Résultat net",
+  "current_earnings": "Résultat de l'exercice (non clôturé)",
+  "sections": {
+    "operating_revenue": "Produits d'exploitation",
+    "cost_of_sales": "Coût des ventes",
+    "operating_expenses": "Charges d'exploitation",
+    "other_income": "Autres produits",
+    "other_expenses": "Autres charges",
+    "current_assets": "Actifs courants",
+    "non_current_assets": "Actifs non courants",
+    "current_liabilities": "Passifs courants",
+    "non_current_liabilities": "Passifs non courants",
+    "equity": "Capitaux propres"
+  }
+}

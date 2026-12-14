@@ -1,0 +1,62 @@
+{
+  "slogan": "Smart Accounting. Complete Control.",
+  "loading": "Loading…",
+  "save": "Save",
+  "saved": "Saved",
+  "cancel": "Cancel",
+  "close": "Close",
+  "edit": "Edit",
+  "delete": "Delete",
+  "add": "Add",
+  "back": "Back",
+  "next": "Next",
+  "previous": "Previous",
+  "retry": "Retry",
+  "copy": "Copy",
+  "copied": "Copied to clipboard",
+  "print": "Print",
+  "total": "Total",
+  "actions": "Actions",
+  "from": "From",
+  "to": "To",
+  "view_all": "View all",
+  "no_results": "No results",
+  "language": "Language",
+  "back_home": "Back to home",
+  "skip_to_content": "Skip to content",
+  "error_title": "Something went wrong",
+  "forbidden_title": "Access restricted",
+  "forbidden_description": "Your role does not include permission to view this page. Contact your organization administrator.",
+  "not_found_title": "Page not found",
+  "not_found_text": "The page you are looking for does not exist or has moved.",
+  "backend_missing_title": "Backend not configured",
+  "backend_missing_description": "This build has no Supabase project configured, so sign-in and financial data are unavailable. No offline or simulated accounts are provided. Set the variables below in .env.local (see README.md) and restart the application.",
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "connection": {
+    "online": "Online",
+    "offline": "Offline",
+    "online_hint": "Connected. Changes are saved directly to the server.",
+    "offline_hint": "No connection. Drafts are kept on this device; nothing is posted until you are back online."
+  },
+  "pwa": {
+    "update_available": "A new version of MDS ERP is available.",
+    "reload": "Reload",
+    "offline_ready": "The application shell is ready to open offline."
+  },
+  "validation": {
+    "required": "This field is required",
+    "email": "Enter a valid e-mail address",
+    "phone": "Enter a valid phone number"
+  },
+  "results_count_zero": "{{count}} results",
+  "results_count_one": "{{count}} result",
+  "results_count_two": "{{count}} results",
+  "results_count_few": "{{count}} results",
+  "results_count_many": "{{count}} results",
+  "results_count_other": "{{count}} results"
+}

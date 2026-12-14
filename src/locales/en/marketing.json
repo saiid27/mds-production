@@ -1,0 +1,472 @@
+{
+  "nav": {
+    "label": "Site navigation",
+    "features": "Features",
+    "solutions": "Solutions",
+    "industries": "Industries",
+    "pricing": "Pricing",
+    "about": "About",
+    "contact": "Contact",
+    "faq": "FAQ",
+    "help": "Help",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "login": "Sign in",
+    "register": "Get started",
+    "open_app": "Open the app"
+  },
+  "footer": {
+    "product": "Product",
+    "company": "Company",
+    "resources": "Resources",
+    "legal": "Legal",
+    "rights": "All rights reserved."
+  },
+  "hero": {
+    "badge": "Accounting & ERP for Mauritania and beyond",
+    "title": "Smart Accounting. Complete Control.",
+    "subtitle": "A multilingual, multi-currency platform built on a strict double-entry engine — from your first journal entry to multi-branch operations.",
+    "points": [
+      "Arabic, French and English, with full right-to-left support",
+      "MRU base currency with USD, EUR, XOF, MAD and GBP",
+      "Roles, approvals and an append-only audit trail"
+    ],
+    "preview_badge": "Illustration",
+    "preview_label": "Illustrative interface preview — not real data"
+  },
+  "cta": {
+    "start": "Create an account",
+    "explore": "Explore features",
+    "title": "Put your books on a solid foundation",
+    "subtitle": "Create your organization in a few minutes. Your chart of accounts and fiscal year are prepared automatically."
+  },
+  "home": {
+    "intro": {
+      "eyebrow": "One platform",
+      "title": "Accounting first, the rest of your business next",
+      "subtitle": "Every module posts to the same ledger, so your reports always reconcile."
+    },
+    "accounting": {
+      "eyebrow": "Accounting",
+      "title": "A ledger you can trust",
+      "items": [
+        {
+          "title": "Double-entry engine",
+          "text": "Balanced entries are enforced by the database, not only by the screen."
+        },
+        {
+          "title": "Immutable postings",
+          "text": "Posted entries are never edited — corrections are made by reversal."
+        },
+        {
+          "title": "Periods and year-end",
+          "text": "Close periods, close the year and reopen with a full audit trail."
+        },
+        {
+          "title": "Core reports",
+          "text": "Trial balance, general ledger, income statement and balance sheet."
+        }
+      ]
+    },
+    "commerce": {
+      "eyebrow": "Commerce",
+      "title": "Sales, purchases and stock (planned)",
+      "items": [
+        {
+          "title": "Invoicing",
+          "text": "Quotes, invoices, credit notes and customer payments — planned for phase 3."
+        },
+        {
+          "title": "Purchasing",
+          "text": "Purchase orders, supplier bills and payments — planned for phase 3."
+        },
+        {
+          "title": "Inventory & POS",
+          "text": "Multi-warehouse stock and point of sale — planned for phase 4."
+        }
+      ]
+    },
+    "business": {
+      "eyebrow": "Organization",
+      "title": "Built for teams",
+      "items": [
+        {
+          "title": "Multi-organization",
+          "text": "Each organization’s data is isolated at the database level."
+        },
+        {
+          "title": "Branches",
+          "text": "Track activity per branch or view it consolidated."
+        },
+        {
+          "title": "Roles and approvals",
+          "text": "Fourteen ready-made roles, custom roles and maker-checker approvals."
+        }
+      ]
+    },
+    "security": {
+      "title": "Security by design",
+      "items": [
+        "Row-level security on every financial table",
+        "Totals and balances computed on the server",
+        "Optional two-factor authentication",
+        "Append-only audit trail"
+      ]
+    },
+    "ai": {
+      "title": "MDS AI",
+      "text": "An assistant to explain reports and suggest entries — always for your review, never posting on its own.",
+      "note": "Planned for phase 8."
+    }
+  },
+  "features": {
+    "title": "Features",
+    "subtitle": "What is available today and what comes next.",
+    "availability_title": "Honest availability",
+    "availability_text": "Items marked “planned” are not yet usable. See the help center for the current status of each module.",
+    "groups": [
+      {
+        "title": "Available now",
+        "items": [
+          {
+            "title": "Chart of accounts",
+            "text": "Templates by industry, trilingual account names, header and control accounts."
+          },
+          {
+            "title": "Journal entries",
+            "text": "Drafts, approval workflow, posting, reversal and duplication."
+          },
+          {
+            "title": "Multi-currency",
+            "text": "Entries in foreign currencies converted to your base currency."
+          },
+          {
+            "title": "Financial reports",
+            "text": "Trial balance, general ledger, income statement, balance sheet; print and CSV."
+          },
+          {
+            "title": "Organization administration",
+            "text": "Members, invitations, roles, branches and modules."
+          }
+        ]
+      },
+      {
+        "title": "Planned",
+        "items": [
+          {
+            "title": "Sales & purchases",
+            "text": "Phase 3"
+          },
+          {
+            "title": "Inventory & POS",
+            "text": "Phase 4"
+          },
+          {
+            "title": "Banking, budgets, assets, projects",
+            "text": "Phase 5"
+          },
+          {
+            "title": "HR & payroll",
+            "text": "Phase 6"
+          },
+          {
+            "title": "MDS AI & documents",
+            "text": "Phase 8"
+          }
+        ]
+      }
+    ]
+  },
+  "solutions": {
+    "title": "Solutions",
+    "subtitle": "From a single freelancer to a multi-branch company.",
+    "items": [
+      {
+        "title": "Small businesses",
+        "text": "Keep clean books from day one with a ready chart of accounts."
+      },
+      {
+        "title": "Accounting firms",
+        "text": "Manage several client organizations from one account."
+      },
+      {
+        "title": "Multi-branch companies",
+        "text": "Branch-level access and consolidated reporting."
+      },
+      {
+        "title": "Non-profits",
+        "text": "A dedicated chart of accounts template."
+      }
+    ]
+  },
+  "industries": {
+    "eyebrow": "Industries",
+    "title": "Adapted to your activity",
+    "subtitle": "Your industry choice preselects modules and a chart of accounts template; everything stays adjustable.",
+    "list": [
+      {
+        "key": "retail",
+        "title": "Retail & supermarkets",
+        "text": "Trading chart of accounts; inventory and POS planned."
+      },
+      {
+        "key": "wholesale",
+        "title": "Wholesale & distribution",
+        "text": "Multi-branch tracking; purchasing planned."
+      },
+      {
+        "key": "restaurant",
+        "title": "Restaurants & cafés",
+        "text": "Cost of sales and expense tracking."
+      },
+      {
+        "key": "pharmacy",
+        "title": "Pharmacies",
+        "text": "Trading template; batch tracking planned."
+      },
+      {
+        "key": "healthcare",
+        "title": "Clinics & healthcare",
+        "text": "Services template with cost centers."
+      },
+      {
+        "key": "construction",
+        "title": "Construction",
+        "text": "Cost centers now; project costing planned."
+      },
+      {
+        "key": "services",
+        "title": "Services & freelancers",
+        "text": "A light setup focused on revenue and expenses."
+      },
+      {
+        "key": "nonprofit",
+        "title": "Non-profits",
+        "text": "Dedicated template; budgets planned."
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "Simple pricing",
+    "subtitle": "Prices in MRU per month.",
+    "provisional": "Provisional prices for information only. Online subscription and payment are not yet available; no payment is collected.",
+    "plans": [
+      {
+        "key": "starter",
+        "name": "Starter",
+        "price": "0 MRU",
+        "period": "/ month",
+        "description": "To get started",
+        "features": [
+          "1 organization",
+          "2 users",
+          "Core accounting and reports"
+        ]
+      },
+      {
+        "key": "business",
+        "name": "Business",
+        "price": "500 MRU",
+        "period": "/ month",
+        "description": "For small teams",
+        "features": [
+          "5 users",
+          "Approval workflow",
+          "Multi-currency"
+        ]
+      },
+      {
+        "key": "professional",
+        "name": "Professional",
+        "price": "1,500 MRU",
+        "period": "/ month",
+        "description": "For growing companies",
+        "highlighted": true,
+        "features": [
+          "20 users",
+          "Multiple branches",
+          "Custom roles"
+        ]
+      },
+      {
+        "key": "enterprise",
+        "name": "Enterprise",
+        "price": "From 5,000 MRU",
+        "period": "/ month",
+        "description": "For larger organizations",
+        "features": [
+          "Unlimited users",
+          "Several organizations",
+          "Onboarding assistance"
+        ]
+      }
+    ]
+  },
+  "about": {
+    "title": "About MDS ERP",
+    "subtitle": "Smart Accounting. Complete Control.",
+    "paragraphs": [
+      "MDS ERP Production is an accounting and business management platform designed with Mauritanian businesses in mind and built for international use.",
+      "We start with a rigorous accounting core and add business modules on top of it, phase by phase."
+    ],
+    "values": [
+      {
+        "title": "Accuracy",
+        "text": "Exact decimal arithmetic and server-side validation."
+      },
+      {
+        "title": "Transparency",
+        "text": "Clear status for every module; nothing simulated."
+      },
+      {
+        "title": "Security",
+        "text": "Tenant isolation and least-privilege access."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Questions about the platform? Write to us.",
+    "email_title": "E-mail",
+    "email_unconfigured": "The contact address has not been configured for this deployment yet.",
+    "location_title": "Location",
+    "location_text": "Nouakchott, Mauritania"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "q": "Which currencies are supported?",
+        "a": "MRU, the legacy MRO (10 MRO = 1 MRU), USD, EUR, XOF, MAD and GBP."
+      },
+      {
+        "q": "Can a posted entry be modified?",
+        "a": "No. Posted entries are immutable; you correct them with a reversing entry, which keeps a complete history."
+      },
+      {
+        "q": "Does it work offline?",
+        "a": "The application opens offline and keeps drafts on your device. Posting always requires a connection so the server can validate it."
+      },
+      {
+        "q": "Does it comply with my national accounting standard?",
+        "a": "The chart of accounts templates are generic starting points. Have your configuration reviewed by a qualified accountant."
+      },
+      {
+        "q": "Who can see my data?",
+        "a": "Only members of your organization, according to their roles. Isolation is enforced by the database."
+      }
+    ]
+  },
+  "help": {
+    "title": "Help center",
+    "subtitle": "Getting started and module status.",
+    "status_title": "Module status",
+    "status_subtitle": "What you can use today.",
+    "topics": [
+      {
+        "title": "Getting started",
+        "steps": [
+          "Create your account and confirm your e-mail.",
+          "Create your organization and choose your industry.",
+          "Review the chart of accounts.",
+          "Record your opening balances as an “Opening balances” entry."
+        ]
+      },
+      {
+        "title": "Recording an entry",
+        "steps": [
+          "Open Accounting → New entry.",
+          "Add at least two lines with debits equal to credits.",
+          "Save as draft, submit for approval, or post directly if allowed."
+        ]
+      },
+      {
+        "title": "Inviting your team",
+        "steps": [
+          "Open Organization → Members.",
+          "Enter an e-mail and a role, then share the generated link."
+        ]
+      }
+    ],
+    "status": [
+      {
+        "module": "Accounting core",
+        "status": "available",
+        "phase": "1–2"
+      },
+      {
+        "module": "Financial reports",
+        "status": "available",
+        "phase": "2"
+      },
+      {
+        "module": "Sales, purchases, expenses, treasury",
+        "status": "planned",
+        "phase": "3"
+      },
+      {
+        "module": "Inventory & POS",
+        "status": "planned",
+        "phase": "4"
+      },
+      {
+        "module": "Banking, taxes, budgets, assets, projects",
+        "status": "planned",
+        "phase": "5"
+      },
+      {
+        "module": "HR & payroll",
+        "status": "planned",
+        "phase": "6"
+      },
+      {
+        "module": "MDS AI, documents, notifications",
+        "status": "planned",
+        "phase": "8"
+      }
+    ]
+  },
+  "legal": {
+    "draft_title": "Draft document",
+    "draft_text": "This text is a draft pending legal review and is not yet binding."
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "sections": [
+      {
+        "title": "Data we process",
+        "text": "Account details (name, e-mail, optional phone) and the business records you enter."
+      },
+      {
+        "title": "Purpose",
+        "text": "To provide the service, secure your account and keep an audit trail of sensitive actions."
+      },
+      {
+        "title": "Access",
+        "text": "Your organization data is visible only to its members according to their roles."
+      },
+      {
+        "title": "Your rights",
+        "text": "Contact us to access, correct or delete your personal data."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of use",
+    "sections": [
+      {
+        "title": "Service",
+        "text": "MDS ERP Production is a software tool; it does not replace professional accounting or tax advice."
+      },
+      {
+        "title": "Your responsibilities",
+        "text": "You are responsible for the accuracy of the data you enter and for your users’ access."
+      },
+      {
+        "title": "Availability",
+        "text": "Features marked as planned are not part of the current service."
+      }
+    ]
+  }
+}

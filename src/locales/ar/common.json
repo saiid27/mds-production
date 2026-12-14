@@ -1,0 +1,62 @@
+{
+  "slogan": "محاسبة ذكية. تحكم كامل.",
+  "loading": "جارٍ التحميل…",
+  "save": "حفظ",
+  "saved": "تم الحفظ",
+  "cancel": "إلغاء",
+  "close": "إغلاق",
+  "edit": "تعديل",
+  "delete": "حذف",
+  "add": "إضافة",
+  "back": "رجوع",
+  "next": "التالي",
+  "previous": "السابق",
+  "retry": "إعادة المحاولة",
+  "copy": "نسخ",
+  "copied": "تم النسخ",
+  "print": "طباعة",
+  "total": "الإجمالي",
+  "actions": "إجراءات",
+  "from": "من",
+  "to": "إلى",
+  "view_all": "عرض الكل",
+  "no_results": "لا توجد نتائج",
+  "language": "اللغة",
+  "back_home": "العودة إلى الرئيسية",
+  "skip_to_content": "انتقل إلى المحتوى",
+  "error_title": "حدث خطأ",
+  "forbidden_title": "وصول مقيّد",
+  "forbidden_description": "دورك لا يتضمن صلاحية عرض هذه الصفحة. تواصل مع مسؤول مؤسستك.",
+  "not_found_title": "الصفحة غير موجودة",
+  "not_found_text": "الصفحة المطلوبة غير موجودة أو تم نقلها.",
+  "backend_missing_title": "الخادم غير مُعد",
+  "backend_missing_description": "لا يوجد مشروع Supabase مُعد لهذا الإصدار، لذا فإن تسجيل الدخول والبيانات المالية غير متاحة. لا تتوفر حسابات محلية أو وهمية. اضبط المتغيرات أدناه في ‎.env.local (راجع README.md) ثم أعد تشغيل التطبيق.",
+  "theme": {
+    "label": "المظهر",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "حسب النظام"
+  },
+  "connection": {
+    "online": "متصل",
+    "offline": "غير متصل",
+    "online_hint": "متصل. تُحفظ التغييرات مباشرة على الخادم.",
+    "offline_hint": "لا يوجد اتصال. تبقى المسودات على هذا الجهاز ولا يُرحَّل شيء حتى عودة الاتصال."
+  },
+  "pwa": {
+    "update_available": "يتوفر إصدار جديد من MDS ERP.",
+    "reload": "إعادة التحميل",
+    "offline_ready": "أصبح بالإمكان فتح التطبيق دون اتصال."
+  },
+  "validation": {
+    "required": "هذا الحقل مطلوب",
+    "email": "أدخل بريدًا إلكترونيًا صالحًا",
+    "phone": "أدخل رقم هاتف صالحًا"
+  },
+  "results_count_zero": "لا توجد نتائج",
+  "results_count_one": "نتيجة واحدة",
+  "results_count_two": "نتيجتان",
+  "results_count_few": "{{count}} نتائج",
+  "results_count_many": "{{count}} نتيجة",
+  "results_count_other": "{{count}} نتيجة"
+}

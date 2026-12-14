@@ -44,7 +44,9 @@ export default defineConfig({
   },
   build: {
     target: 'es2022',
-    sourcemap: true,
+    // Source maps are not published by default; set BUILD_SOURCEMAP=true to emit
+    // unreferenced ("hidden") maps for an error-tracking upload step.
+    sourcemap: process.env.BUILD_SOURCEMAP === 'true' ? 'hidden' : false,
     rollupOptions: {
       output: {
         manualChunks(id: string) {

@@ -1,0 +1,62 @@
+{
+  "slogan": "Comptabilité intelligente. Contrôle total.",
+  "loading": "Chargement…",
+  "save": "Enregistrer",
+  "saved": "Enregistré",
+  "cancel": "Annuler",
+  "close": "Fermer",
+  "edit": "Modifier",
+  "delete": "Supprimer",
+  "add": "Ajouter",
+  "back": "Retour",
+  "next": "Suivant",
+  "previous": "Précédent",
+  "retry": "Réessayer",
+  "copy": "Copier",
+  "copied": "Copié dans le presse-papiers",
+  "print": "Imprimer",
+  "total": "Total",
+  "actions": "Actions",
+  "from": "Du",
+  "to": "Au",
+  "view_all": "Tout voir",
+  "no_results": "Aucun résultat",
+  "language": "Langue",
+  "back_home": "Retour à l'accueil",
+  "skip_to_content": "Aller au contenu",
+  "error_title": "Une erreur est survenue",
+  "forbidden_title": "Accès restreint",
+  "forbidden_description": "Votre rôle ne permet pas d'afficher cette page. Contactez l'administrateur de votre organisation.",
+  "not_found_title": "Page introuvable",
+  "not_found_text": "La page demandée n'existe pas ou a été déplacée.",
+  "backend_missing_title": "Serveur non configuré",
+  "backend_missing_description": "Aucun projet Supabase n'est configuré pour cette version : la connexion et les données financières sont indisponibles. Aucun compte hors ligne ou simulé n'est proposé. Renseignez les variables ci-dessous dans .env.local (voir README.md) puis redémarrez l'application.",
+  "theme": {
+    "label": "Thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "connection": {
+    "online": "En ligne",
+    "offline": "Hors ligne",
+    "online_hint": "Connecté. Les modifications sont enregistrées directement sur le serveur.",
+    "offline_hint": "Pas de connexion. Les brouillons restent sur cet appareil ; rien n'est comptabilisé avant le retour en ligne."
+  },
+  "pwa": {
+    "update_available": "Une nouvelle version de MDS ERP est disponible.",
+    "reload": "Recharger",
+    "offline_ready": "L'application peut désormais s'ouvrir hors ligne."
+  },
+  "validation": {
+    "required": "Ce champ est obligatoire",
+    "email": "Saisissez une adresse e-mail valide",
+    "phone": "Saisissez un numéro de téléphone valide"
+  },
+  "results_count_zero": "{{count}} résultat",
+  "results_count_one": "{{count}} résultat",
+  "results_count_two": "{{count}} résultats",
+  "results_count_few": "{{count}} résultats",
+  "results_count_many": "{{count}} résultats",
+  "results_count_other": "{{count}} résultats"
+}
