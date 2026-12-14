@@ -3,12 +3,8 @@ import type { CountryCode } from 'libphonenumber-js'
 import { toE164 } from '@/lib/phone'
 
 /** Validation messages are i18n keys, translated at render time. */
-export const passwordSchema = z
-  .string()
-  .min(10, 'auth:validation.password_min')
-  .regex(/[a-z]/, 'auth:validation.password_lower')
-  .regex(/[A-Z]/, 'auth:validation.password_upper')
-  .regex(/[0-9]/, 'auth:validation.password_digit')
+// Match Supabase's existing six-character minimum; no composition rules.
+export const passwordSchema = z.string().min(6, 'auth:validation.password_min')
 
 export const emailSchema = z.string().trim().min(1, 'common:validation.required').email('common:validation.email')
 
