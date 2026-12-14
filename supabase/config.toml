@@ -58,10 +58,10 @@ enroll_enabled = true
 verify_enabled = true
 
 [auth.sms]
-# Phone authentication stays disabled until an authorised SMS provider is configured.
-enable_signup = false
-# Enable signup only after configuring and verifying an SMS provider.
-enable_confirmations = true
+# Temporary user-requested mode: phone + password without SMS confirmation.
+# Hosted Supabase requires the same Phone Auth settings in its dashboard.
+enable_signup = true
+enable_confirmations = false
 max_frequency = "60s"
 template = "MDS ERP verification code: {{ .Code }}"
 

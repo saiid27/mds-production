@@ -44,3 +44,19 @@ remaining roadmap phases are not implemented by this update and must not be
 reported complete. Preserve tenant isolation, backend permissions and immutable
 balanced postings when adding the sub-ledgers. No push/deploy without a new
 explicit instruction.
+
+
+## Hosted setup completed after user authorization
+
+Applied migrations 20261214000100 through 20261215000600 to the initially empty
+public schema, atomically, with migration-history records. Applied
+20261215000700 to create missing profiles for existing Auth users without
+changing existing profiles. The user's existing account was preserved.
+
+Enabled hosted Phone Auth and phone autoconfirm via Management API. Verified
+signup/password login and rejection of a wrong password without SMS. After
+schema deployment, verified authenticated profile, organization and plan API
+queries, browser login reaching onboarding, and ordinary-user denial at /admin.
+Temporary test users were deleted. Organization creation, payment approval,
+printer hardware and the other authenticated ERP flows still need acceptance.
+The preceding local-only notes record the earlier validation stage.

@@ -1,3 +1,31 @@
+# Temporary mode: phone and password without SMS
+
+The user requested disabling signup phone verification temporarily.
+`supabase/config.toml` now enables phone signup with
+`auth.sms.enable_confirmations = false`. The SMS provider remains disabled.
+The existing registration flow already redirects an auto-confirmed session
+straight to onboarding, without an OTP screen.
+
+Hosted Supabase must separately enable Phone Auth and disable Confirm phone.
+Repository configuration does not change hosted Auth settings. Hosted settings were applied and read back through the Management API:
+`external_phone_enabled = true`, `sms_autoconfirm = true`. Phone/password signup
+and login passed against the hosted Auth service without SMS.
+Auto-confirmation does not prove ownership of the supplied phone number.
+Trial and invitation checks still use server-controlled Auth identity; RLS,
+backend authorization and administrator MFA are unchanged. Existing unconfirmed
+accounts may require separate administrator action. Password recovery by SMS
+and phone-number changes still require SMS delivery; no unauthenticated password
+reset bypass was added.
+
+To restore verification later, configure a real SMS provider and enable phone
+confirmation in both hosted and local settings. The existing OTP screens remain.
+
+Reference: https://supabase.com/docs/guides/auth/passwords
+
+---
+
+The following notes describe the verification-enabled flow for later restoration.
+
 # Phone authentication
 
 Merchant registration and sign-in use a phone number and password, without email.
