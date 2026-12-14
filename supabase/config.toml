@@ -1,0 +1,69 @@
+# Supabase CLI project configuration for MDS ERP Production.
+# Used by `supabase start` for local development. See DEPLOYMENT.md.
+project_id = "mds-erp-production"
+
+[api]
+enabled = true
+port = 54321
+# Only `public` is exposed through PostgREST. The `private` schema holds
+# internal helpers and is never reachable as an API endpoint.
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[studio]
+enabled = true
+port = 54323
+
+[storage]
+enabled = true
+file_size_limit = "20MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/auth/callback", "http://localhost:5173/auth/reset-password"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true
+minimum_password_length = 10
+password_requirements = "lower_upper_letters_digits"
+
+[auth.rate_limit]
+email_sent = 4
+sign_in_sign_ups = 30
+token_verifications = 30
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = true
+secure_password_change = true
+max_frequency = "60s"
+
+[auth.mfa]
+max_enrolled_factors = 10
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[auth.sms]
+# Phone authentication stays disabled until an authorised SMS provider is configured.
+enable_signup = false
+
+[edge_runtime]
+enabled = true
+policy = "per_worker"
+
+[functions.mds-ai]
+verify_jwt = true
