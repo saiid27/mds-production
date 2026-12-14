@@ -127,3 +127,11 @@ Invitations now allow email or phone identity; merchant UI uses phone. Verified
 phone comes from Auth, not writable metadata. Public tables retain RLS and
 financial records remain immutable after posting. Billing rows are not merchant
 journal entries. Private Storage buckets/policies need hosted integration tests.
+
+
+Migration 20261215001000 adds commerce_items, commerce_warehouses, commerce_settings,
+commerce_stock, commerce_documents, commerce_lines and commerce_movements. Writes
+are RPC-only, documents/movements append-only, cost reads permission-controlled.
+Paid subscription updates initialize metadata and enable core commercial modules.
+Manual reversal of their source journal is blocked until a stock-aware reversal
+workflow exists. See COMMERCE.md.

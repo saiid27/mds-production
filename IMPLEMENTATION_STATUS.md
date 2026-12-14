@@ -103,3 +103,12 @@ SMS provider selection is pending (user has not selected a provider); actual SMS
 and hardware communication are unverified. No hosted migrations, GitHub push or
 production deployment was performed. Phase 3 and Phase 4 have not passed acceptance
 and are not reported as implemented.
+
+
+## Commercial operational core
+
+Sales, inventory, warehouses and online POS now have real pages and RPCs instead
+of planned placeholders. Paid activation enables sales/inventory/POS. The core
+supports actual items, valued opening stock, paid replenishment, cash checkout,
+receipts and atomic ledger posting. See COMMERCE.md for setup and limitations;
+phases 3/4 remain partial. No test stock or sales are seeded into customer data.

@@ -45,13 +45,13 @@ export const NAVIGATION: NavGroup[] = [
   {
     key: 'commercial',
     items: [
-      { key: 'sales', path: '/app/m/sales', icon: ShoppingCart, module: 'sales', status: 'planned', phase: 3 },
+      { key: 'sales', path: '/app/m/sales', icon: ShoppingCart, module: 'sales', permission: 'sales.view', status: 'available' },
       { key: 'customers', path: '/app/m/customers', icon: Users, module: 'sales', status: 'planned', phase: 3 },
       { key: 'purchases', path: '/app/m/purchases', icon: ShoppingBag, module: 'purchases', status: 'planned', phase: 3 },
       { key: 'suppliers', path: '/app/m/suppliers', icon: Truck, module: 'purchases', status: 'planned', phase: 3 },
-      { key: 'inventory', path: '/app/m/inventory', icon: Package, module: 'inventory', status: 'planned', phase: 4 },
-      { key: 'warehouses', path: '/app/m/warehouses', icon: Warehouse, module: 'inventory', status: 'planned', phase: 4 },
-      { key: 'pos', path: '/app/m/pos', icon: Store, module: 'pos', status: 'planned', phase: 4 },
+      { key: 'inventory', path: '/app/m/inventory', icon: Package, module: 'inventory', permission: 'inventory.view', status: 'available' },
+      { key: 'warehouses', path: '/app/m/warehouses', icon: Warehouse, module: 'inventory', permission: 'inventory.view', status: 'available' },
+      { key: 'pos', path: '/app/m/pos', icon: Store, module: 'pos', permission: 'pos.use', status: 'available' },
     ],
   },
   {

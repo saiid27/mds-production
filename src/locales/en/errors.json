@@ -141,5 +141,16 @@
   "phone_not_confirmed": "Your phone number is not verified yet. Enter the code we sent you.",
   "upload_failed": "The file could not be uploaded. Check your connection and try again.",
   "weak_password": "The password is too weak. Use at least 10 characters with upper and lower case letters and digits.",
-  "same_password": "The new password must be different from the current one."
+  "same_password": "The new password must be different from the current one.",
+  "commerce_module_disabled": "Enable this module in organization settings.",
+  "commerce_item_not_found": "The item is missing or inactive.",
+  "commerce_accounts_required": "Configure valid commerce accounts before posting.",
+  "commerce_key_required": "Refresh the page before retrying this operation.",
+  "commerce_warehouse_required": "Choose an authorized warehouse.",
+  "commerce_cost_method": "This release supports weighted-average stock costing.",
+  "commerce_lines_required": "Add between 1 and 100 items.",
+  "commerce_duplicate_item": "Combine duplicate items into one line.",
+  "commerce_insufficient_stock": "Insufficient stock. Refresh quantities before retrying.",
+  "commerce_reverse_document": "Reverse commercial documents through their originating module; manual journal reversal is blocked.",
+  "commerce_opening_exists": "This item already has stock movements. Use a stock receipt instead of opening stock."
 }

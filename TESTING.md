@@ -80,3 +80,10 @@ ignored developer `.env.local` cannot accidentally point tests at a real backend
 The production build is restored separately after browser tests. All hosted SMS,
 Storage, authenticated browser flows and actual Windows/macOS hardware checks are
 still outstanding; see BUSINESS_UPDATE_ACCEPTANCE.md.
+
+
+Commercial core: 80_commerce_stock_pos.test.sql tests cash sales, POS, stock,
+ledger integration, tenant/branch isolation, expiry and cashier cost privacy.
+commerce-concurrency.sh races two sales against one unit; exactly one may commit.
+commerce-checkout.test.tsx verifies timeout retries retain their key and printing
+does not post a second sale. No customer financial records are used by local tests.

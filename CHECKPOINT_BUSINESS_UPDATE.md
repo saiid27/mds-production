@@ -93,3 +93,20 @@ Explicit safe invitation destinations remain intact. Role-query failures show
 a retry action instead of assuming the account is a merchant. The admin-role
 cache is scoped by user ID. Seven regression tests cover administrator/merchant
 routing, direct onboarding access, invitations, failure and signed-out access.
+
+
+## Commercial operational core follow-up
+
+Implemented cash sales, stock/warehouses and online POS, paid activation hooks,
+exact-money snapshot/receipt RPCs, immutable commercial documents/movements,
+weighted-average costing, valued opening stock, paid replenishment, ledger posting,
+receipt printing and role/branch/expiry guards. Local tests: 192 unit/component
+assertions, 413 database/concurrency assertions, plus public browser checks.
+No full credit/tax/returns/offline functionality is claimed; see COMMERCE.md.
+
+
+Migration 20261215001000 was applied to hosted Supabase. A rolled-back transaction
+under the merchant owner's authenticated database role verified opening stock,
+paid replenishment, cash sale, POS sale, balanced entries and idempotent replay.
+No test items, stock or commercial documents were committed to customer data.
+Existing account mappings and headquarters warehouses were initialized as metadata.

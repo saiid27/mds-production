@@ -141,5 +141,16 @@
   "phone_not_confirmed": "Votre numéro n'est pas encore vérifié. Saisissez le code reçu.",
   "upload_failed": "Le fichier n'a pas pu être téléversé. Vérifiez votre connexion et réessayez.",
   "weak_password": "Le mot de passe est trop faible. Utilisez au moins 10 caractères avec majuscules, minuscules et chiffres.",
-  "same_password": "Le nouveau mot de passe doit être différent de l'actuel."
+  "same_password": "Le nouveau mot de passe doit être différent de l'actuel.",
+  "commerce_module_disabled": "Activez ce module dans les paramètres de l’organisation.",
+  "commerce_item_not_found": "Article introuvable ou inactif.",
+  "commerce_accounts_required": "Configurez les comptes du commerce avant validation.",
+  "commerce_key_required": "Actualisez la page avant de réessayer.",
+  "commerce_warehouse_required": "Choisissez un dépôt autorisé.",
+  "commerce_cost_method": "Cette version prend en charge le coût moyen pondéré.",
+  "commerce_lines_required": "Ajoutez entre 1 et 100 articles.",
+  "commerce_duplicate_item": "Regroupez les articles identiques sur une ligne.",
+  "commerce_insufficient_stock": "Stock insuffisant. Actualisez les quantités.",
+  "commerce_reverse_document": "Les documents commerciaux doivent être annulés dans leur module ; la contrepassation manuelle est bloquée.",
+  "commerce_opening_exists": "Cet article a déjà des mouvements. Utilisez une réception plutôt qu’un stock initial."
 }

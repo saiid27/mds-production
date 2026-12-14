@@ -7,7 +7,7 @@ designed for international use. Arabic (RTL), French and English; MRU base
 currency with USD, EUR, XOF, MAD, GBP and the legacy MRO (10 MRO = 1 MRU).
 
 > **Status — pre-release.** Phases 1 (foundation) and 2 (accounting engine) are
-> implemented and tested. Business modules (sales, purchases, inventory, …) are
+> implemented and tested. Core cash sales, stock and online POS are now implemented. Broader commercial modules remain
 > planned — see [ROADMAP.md](ROADMAP.md) and [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
 > The software has **not** undergone professional accounting or security
 > validation and must not be relied on for statutory reporting until it has.
@@ -100,3 +100,5 @@ Physical printers and hosted Auth/Storage have not been verified.
 See [checkpoint](CHECKPOINT_BUSINESS_UPDATE.md), [phone setup](PHONE_AUTHENTICATION.md),
 [administration](PLATFORM_ADMINISTRATION.md), [billing](SUBSCRIPTIONS_BILLING.md),
 [printers](PRINTER_INTEGRATION.md), and [integration acceptance](BUSINESS_UPDATE_ACCEPTANCE.md).
+
+See [COMMERCE.md](COMMERCE.md) for cash sales, stock, POS, setup and current limits.

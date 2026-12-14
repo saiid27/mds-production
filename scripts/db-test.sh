@@ -72,6 +72,16 @@ if [[ -f "$ROOT/supabase/tests/concurrency.sh" ]]; then
   fi
 fi
 
+if [[ -f "$ROOT/supabase/tests/commerce-concurrency.sh" ]]; then
+  "$PG_BIN/dropdb" mds_test && "$PG_BIN/createdb" mds_test
+  "$PG_BIN/pg_restore" -d mds_test "$WORK/baseline.dump"
+  if PG_BIN="$PG_BIN" bash "$ROOT/supabase/tests/commerce-concurrency.sh"; then
+    PASSED=$((PASSED + 1)); echo "✔ commerce-concurrency.sh"
+  else
+    FAILED=$((FAILED + 1)); echo "✘ commerce-concurrency.sh"
+  fi
+fi
+
 echo "────────────────────────────────────────"
 echo "Database assertions passed: $PASSED, failed suites: $FAILED"
 [[ $FAILED -eq 0 ]]

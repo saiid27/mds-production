@@ -1,3 +1,6 @@
+import arCommerce from '@/locales/ar/commerce.json'
+import frCommerce from '@/locales/fr/commerce.json'
+import enCommerce from '@/locales/en/commerce.json'
 import arAccounting from '@/locales/ar/accounting.json'
 import arAdmin from '@/locales/ar/admin.json'
 import arApp from '@/locales/ar/app.json'
@@ -29,10 +32,10 @@ import frMarketing from '@/locales/fr/marketing.json'
 import frPrinting from '@/locales/fr/printing.json'
 import frReports from '@/locales/fr/reports.json'
 
-export const NAMESPACES = ['common', 'marketing', 'auth', 'app', 'accounting', 'reports', 'errors', 'billing', 'admin', 'printing'] as const
+export const NAMESPACES = ['common', 'marketing', 'auth', 'app', 'accounting', 'reports', 'errors', 'billing', 'admin', 'printing', 'commerce'] as const
 
 export const resources = {
-  en: { common: enCommon, marketing: enMarketing, auth: enAuth, app: enApp, accounting: enAccounting, reports: enReports, errors: enErrors, billing: enBilling, admin: enAdmin, printing: enPrinting },
-  fr: { common: frCommon, marketing: frMarketing, auth: frAuth, app: frApp, accounting: frAccounting, reports: frReports, errors: frErrors, billing: frBilling, admin: frAdmin, printing: frPrinting },
-  ar: { common: arCommon, marketing: arMarketing, auth: arAuth, app: arApp, accounting: arAccounting, reports: arReports, errors: arErrors, billing: arBilling, admin: arAdmin, printing: arPrinting },
+  en: { commerce: enCommerce, common: enCommon, marketing: enMarketing, auth: enAuth, app: enApp, accounting: enAccounting, reports: enReports, errors: enErrors, billing: enBilling, admin: enAdmin, printing: enPrinting },
+  fr: { commerce: frCommerce, common: frCommon, marketing: frMarketing, auth: frAuth, app: frApp, accounting: frAccounting, reports: frReports, errors: frErrors, billing: frBilling, admin: frAdmin, printing: frPrinting },
+  ar: { commerce: arCommerce, common: arCommon, marketing: arMarketing, auth: arAuth, app: arApp, accounting: arAccounting, reports: arReports, errors: arErrors, billing: arBilling, admin: arAdmin, printing: arPrinting },
 } as const

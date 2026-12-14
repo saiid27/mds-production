@@ -87,7 +87,7 @@ export const router = createBrowserRouter([
           { path: 'billing', element: page(billing, 'BillingPage') },
           { path: 'billing/pay', element: page(() => import('@/features/billing/payment-page'), 'PaymentPage') },
           { path: 'support', element: page(() => import('@/features/billing/support-page'), 'SupportPage') },
-          { path: 'm/:module', element: page(() => import('@/features/common/planned-module-page'), 'PlannedModulePage') },
+          { path: 'm/:module', element: page(() => import('@/features/commerce/module-page'), 'ModulePage') },
           { path: '*', element: <NotFoundContent /> },
         ],
       },

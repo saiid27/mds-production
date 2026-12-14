@@ -70,11 +70,11 @@
     },
     "commerce": {
       "eyebrow": "Commerce",
-      "title": "Ventes, achats et stocks (prévu)",
+      "title": "Ventes et stock",
       "items": [
         {
           "title": "Facturation",
-          "text": "Devis, factures, avoirs et encaissements — prévu en phase 3."
+          "text": "Ventes comptant et reçus imprimables disponibles. Devis, crédit et avoirs restent prévus."
         },
         {
           "title": "Achats",
@@ -82,7 +82,7 @@
         },
         {
           "title": "Stocks et caisse",
-          "text": "Stocks multi-entrepôts et point de vente — prévu en phase 4."
+          "text": "Quantités, réceptions payées, coût moyen pondéré et caisse en ligne disponibles."
         }
       ]
     },
@@ -147,6 +147,10 @@
           {
             "title": "Administration",
             "text": "Membres, invitations, rôles, succursales et modules."
+          },
+          {
+            "title": "Ventes comptant, stock et caisse en ligne",
+            "text": "Articles, réceptions payées, quantités au coût moyen et reçus de vente imprimables."
           }
         ]
       },
@@ -154,12 +158,12 @@
         "title": "Prévu",
         "items": [
           {
-            "title": "Ventes et achats",
-            "text": "Phase 3"
+            "title": "Ventes à crédit, factures fournisseurs, dépenses et trésorerie",
+            "text": "3"
           },
           {
-            "title": "Stocks et caisse",
-            "text": "Phase 4"
+            "title": "Stock avancé et caisse hors ligne",
+            "text": "FIFO, transferts et rapprochement hors ligne restent prévus."
           },
           {
             "title": "Banques, budgets, immobilisations, projets",
@@ -367,7 +371,7 @@
       {
         "title": "Premiers pas",
         "steps": [
-          "Créez votre compte et confirmez votre e-mail.",
+          "Créez votre compte avec votre téléphone et mot de passe.",
           "Créez votre organisation et choisissez votre secteur.",
           "Vérifiez le plan comptable.",
           "Saisissez vos soldes d’ouverture dans une écriture « Soldes d’ouverture »."
@@ -385,7 +389,7 @@
         "title": "Inviter votre équipe",
         "steps": [
           "Ouvrez Organisation → Membres.",
-          "Saisissez un e-mail et un rôle, puis partagez le lien généré."
+          "Indiquez un téléphone et un rôle, puis partagez le lien généré."
         ]
       }
     ],
@@ -401,14 +405,14 @@
         "phase": "2"
       },
       {
-        "module": "Ventes, achats, dépenses, trésorerie",
+        "module": "Ventes à crédit, factures fournisseurs, dépenses et trésorerie",
         "status": "planned",
         "phase": "3"
       },
       {
-        "module": "Stocks et caisse",
-        "status": "planned",
-        "phase": "4"
+        "module": "Ventes comptant, stock et caisse en ligne",
+        "status": "available",
+        "phase": "3–4"
       },
       {
         "module": "Banques, taxes, budgets, immobilisations, projets",

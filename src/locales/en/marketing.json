@@ -70,11 +70,11 @@
     },
     "commerce": {
       "eyebrow": "Commerce",
-      "title": "Sales, purchases and stock (planned)",
+      "title": "Sales and stock",
       "items": [
         {
           "title": "Invoicing",
-          "text": "Quotes, invoices, credit notes and customer payments — planned for phase 3."
+          "text": "Cash sales and printable receipts are available. Quotes, credit sales and credit notes are planned."
         },
         {
           "title": "Purchasing",
@@ -82,7 +82,7 @@
         },
         {
           "title": "Inventory & POS",
-          "text": "Multi-warehouse stock and point of sale — planned for phase 4."
+          "text": "Stock quantities, paid receipts, weighted-average valuation and online point of sale are available."
         }
       ]
     },
@@ -147,6 +147,10 @@
           {
             "title": "Organization administration",
             "text": "Members, invitations, roles, branches and modules."
+          },
+          {
+            "title": "Cash sales, stock and online POS",
+            "text": "Items, paid stock receipts, weighted-average quantities and printable cash-sale receipts."
           }
         ]
       },
@@ -154,12 +158,12 @@
         "title": "Planned",
         "items": [
           {
-            "title": "Sales & purchases",
-            "text": "Phase 3"
+            "title": "Credit sales, supplier bills, expenses and treasury",
+            "text": "3"
           },
           {
-            "title": "Inventory & POS",
-            "text": "Phase 4"
+            "title": "Advanced inventory and offline POS",
+            "text": "FIFO, transfers and offline reconciliation are planned."
           },
           {
             "title": "Banking, budgets, assets, projects",
@@ -367,7 +371,7 @@
       {
         "title": "Getting started",
         "steps": [
-          "Create your account and confirm your e-mail.",
+          "Create your account with your phone number and password.",
           "Create your organization and choose your industry.",
           "Review the chart of accounts.",
           "Record your opening balances as an “Opening balances” entry."
@@ -385,7 +389,7 @@
         "title": "Inviting your team",
         "steps": [
           "Open Organization → Members.",
-          "Enter an e-mail and a role, then share the generated link."
+          "Enter a phone number and a role, then share the generated link."
         ]
       }
     ],
@@ -401,14 +405,14 @@
         "phase": "2"
       },
       {
-        "module": "Sales, purchases, expenses, treasury",
+        "module": "Credit sales, supplier bills, expenses and treasury",
         "status": "planned",
         "phase": "3"
       },
       {
-        "module": "Inventory & POS",
-        "status": "planned",
-        "phase": "4"
+        "module": "Cash sales, stock and online POS",
+        "status": "available",
+        "phase": "3–4"
       },
       {
         "module": "Banking, taxes, budgets, assets, projects",
