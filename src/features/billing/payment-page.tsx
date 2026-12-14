@@ -1,28 +1,28 @@
+import { PaymentMethodDetails } from './payment-method-details'
 import { useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 import type { CountryCode } from 'libphonenumber-js'
-import { CheckCircle2, FileUp, QrCode } from 'lucide-react'
+import { CheckCircle2, FileUp } from 'lucide-react'
 import { PageHeader } from '@/components/layout/page-header'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input, NativeSelect, Textarea } from '@/components/ui/input'
-import { Alert, EmptyState } from '@/components/ui/states'
+import { Alert, EmptyState, ErrorState } from '@/components/ui/states'
 import { Spinner } from '@/components/ui/misc'
 import { FormField } from '@/components/forms/form-field'
 import { PhoneInput } from '@/components/forms/phone-input'
 import { useWorkspace } from '@/features/organizations/workspace-context'
 import {
-  createPaymentRequest, planName, signedUrl, submitPaymentRequest, uploadEvidence, validateEvidenceFile, EVIDENCE_TYPES,
-  type PaymentMethod,
+  createPaymentRequest, planName, submitPaymentRequest, uploadEvidence, validateEvidenceFile, EVIDENCE_TYPES,
 } from '@/services/billing'
 import { errorMessage } from '@/lib/errors'
 import { formatMoney, isoDate } from '@/lib/format'
-import { DEFAULT_COUNTRY, formatPhone, toE164 } from '@/lib/phone'
+import { DEFAULT_COUNTRY, toE164 } from '@/lib/phone'
 import { useBillingOverview, usePaymentMethods, usePlans } from './use-billing'
 
 const schema = z
@@ -40,28 +40,6 @@ const schema = z
   })
 type Values = z.infer<typeof schema>
 
-function MethodDetails({ method }: { method: PaymentMethod }) {
-  const { t, i18n } = useTranslation()
-  const qr = useQuery({
-    queryKey: ['platform-asset', method.qr_path],
-    queryFn: () => signedUrl('platform-assets', method.qr_path!, 600),
-    enabled: Boolean(method.qr_path),
-    staleTime: 5 * 60_000,
-  })
-  return (
-    <div className="grid gap-3 rounded-lg border bg-muted/40 p-3 text-sm sm:grid-cols-[1fr_auto]">
-      <dl className="space-y-1">
-        {method.recipient_name && <div><dt className="inline text-muted-foreground">{t('billing:methods.recipient')}: </dt><dd className="inline font-medium">{method.recipient_name}</dd></div>}
-        {method.recipient_phone && <div><dt className="inline text-muted-foreground">{t('billing:methods.recipient_phone')}: </dt><dd className="inline font-medium" dir="ltr">{formatPhone(method.recipient_phone)}</dd></div>}
-        {method.recipient_account && <div><dt className="inline text-muted-foreground">{t('billing:methods.recipient_account')}: </dt><dd className="inline font-mono" dir="ltr">{method.recipient_account}</dd></div>}
-        {(method.instructions_translations?.[i18n.language] || method.instructions) && (
-          <p className="whitespace-pre-wrap pt-1 text-muted-foreground">{method.instructions_translations?.[i18n.language] || method.instructions}</p>
-        )}
-      </dl>
-      {method.qr_path && (qr.data ? <img src={qr.data} alt={t('billing:methods.qr_alt', { name: method.name })} className="size-32 rounded border bg-white object-contain" /> : <QrCode className="size-10 text-muted-foreground" />)}
-    </div>
-  )
-}
 
 /**
  * Manual payment: the merchant pays outside the application, then submits
@@ -114,8 +92,12 @@ export function PaymentPage() {
     )
   }
 
+  const loadError = plans.error || methods.error || billing.error
+  if (loadError) return <ErrorState title={t('common:error_title')} message={errorMessage(loadError, t)} />
   if ((plans.data ?? []).length === 0 || (methods.data ?? []).length === 0) {
-    return <EmptyState icon={FileUp} title={t('billing:pay.unavailable_title')} description={t('billing:pay.unavailable_text')} action={<Button asChild variant="outline"><Link to="/app/support">{t('billing:required.support')}</Link></Button>} />
+    return <div className="space-y-4"><EmptyState icon={FileUp} title={t('billing:pay.unavailable_title')} description={t((methods.data ?? []).length === 0 ? 'billing:methods.none' : 'billing:plans.none')} action={<Button asChild variant="outline"><Link to="/app/support">{t('billing:required.support')}</Link></Button>} />
+      {(methods.data ?? []).map(m => <section key={m.id}><h2 className="mb-2 font-semibold">{m.name}</h2><PaymentMethodDetails method={m} /></section>)}
+    </div>
   }
 
   const onFile = (f: File | null) => {
@@ -187,7 +169,7 @@ export function PaymentPage() {
                 {methods.data!.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
               </NativeSelect>
             </FormField>
-            {method && <MethodDetails method={method} />}
+            {method && <PaymentMethodDetails method={method} />}
           </CardContent>
         </Card>
 

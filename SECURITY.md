@@ -47,7 +47,7 @@ be configured before launch.)
 
 * Rate limiting beyond Supabase Auth's built-in limits (e.g. for RPCs).
 * Login/session history view and anomalous-login alerts.
-* MFA is enforced for platform administrators; organization-role MFA remains optional.
+* MFA is optional for both platform administrators and organization users by explicit user request.
 * Automated dependency and secret scanning in CI.
 * Storage policies are not covered by the local SQL harness (they require the
   Supabase `storage` schema) and must be verified on a Supabase instance.
@@ -55,7 +55,7 @@ be configured before launch.)
 
 ## Business update controls
 
-Manual payment approval requires a platform reviewer with MFA. Merchants cannot
+Manual payment approval requires a platform reviewer with the required permission. Merchants cannot
 self-approve, and activation/renewal is atomic. Subscription expiry and merchant
 suspension are enforced by backend permission checks. Platform administrator
 permissions do not implicitly grant access to merchant accounting.

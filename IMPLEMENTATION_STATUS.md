@@ -14,8 +14,8 @@ Legend: ✅ complete and tested · 🟡 partial · ⏳ pending
 | --- | --- |
 | `npm run lint` | ✅ 0 problems |
 | `npm run typecheck` | ✅ |
-| `npm test` (Vitest) | ✅ 173 tests |
-| `npm run db:test` (PostgreSQL 18, migrations + SQL suites) | ✅ 345 assertions, 6 suites + concurrency test |
+| `npm test` (Vitest) | ✅ 182 tests |
+| `npm run db:test` (PostgreSQL 18, migrations + SQL suites) | ✅ 363 assertions, 7 suites + concurrency test |
 | `npm run test:e2e` (Playwright, desktop + mobile) | ✅ 29 passed, 1 skipped by design |
 | `npm run build` | ✅ |
 
@@ -27,7 +27,7 @@ Legend: ✅ complete and tested · 🟡 partial · ⏳ pending
 | Design system, light/dark theme, responsive layout | ✅ | Radix-based components, brand tokens, print styles |
 | i18n ar/fr/en with RTL | ✅ | 7 namespaces; parity, placeholder and coverage tests |
 | Supabase Auth: sign-up with confirmation, sign-in, reset, callback | ✅ | Needs manual verification on a Supabase instance |
-| TOTP MFA enrolment, password change, global sign-out | ✅ | MFA enforced for platform administrators; optional for organization users |
+| TOTP MFA enrolment, password change, global sign-out | ✅ | MFA optional for platform administrators and organization users |
 | Organizations, settings, onboarding wizard with industry presets | ✅ | 19 industries, 5 chart templates |
 | Branches (HQ + additional), branch switcher, branch-scoped roles | ✅ | |
 | RBAC: 47 permissions, 14 seeded roles + owner + platform admin, custom roles, escalation guards | ✅ | See [PERMISSIONS.md](PERMISSIONS.md) |

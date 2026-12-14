@@ -13,7 +13,7 @@ insert into auth.refresh_tokens(session_id) values ('0fff0000-0000-4000-8000-000
 select tests.login('0fff0000-0000-4000-8000-000000000001');
 select tests.throws(format($$select public.admin_revoke_merchant_sessions(%L,'Security review')$$,:'org'),'platform_admin_required','merchant cannot revoke sessions');
 select tests.login('0fff0000-0000-4000-8000-000000000010');
-select tests.throws(format($$select public.admin_revoke_merchant_sessions(%L,'Security review')$$,:'org'),'mfa_required','session revocation requires MFA');
+select tests.throws(format($$select public.admin_revoke_merchant_sessions(%L,'')$$,:'org'),'reason_required','administrator without MFA reaches reason validation');
 select tests.login_mfa('0fff0000-0000-4000-8000-000000000010');
 select tests.throws(format($$select public.admin_revoke_merchant_sessions(%L,'')$$,:'org'),'reason_required','reason required');
 select tests.eq(public.admin_revoke_merchant_sessions(:'org','Security review'),1,'one merchant session revoked');

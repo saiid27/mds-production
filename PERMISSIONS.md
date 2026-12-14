@@ -169,7 +169,7 @@ catalogue so that roles can be prepared; they grant nothing until those modules 
 
 ## Platform permissions
 
-Platform roles are independent of organization roles and require MFA (`aal2`).
+Platform roles are independent of organization roles. MFA is optional; role, permission and active-session checks remain mandatory.
 Fifteen codes cover dashboard viewing, merchant viewing/management, subscriptions,
 payment viewing/review, plans, payment methods, support, reports, audit, security,
 settings, administrator accounts and administrative roles. The full catalogue is

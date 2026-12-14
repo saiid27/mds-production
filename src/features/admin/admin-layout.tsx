@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import {
   BarChart3, CreditCard, FileClock, Gauge, KeyRound, LifeBuoy, LogOut, Menu, Package, Settings, ShieldAlert, Store, UserCog, Users, Wallet,
   type LucideIcon,
@@ -17,7 +17,6 @@ import { useAuth } from '@/features/auth/auth-context'
 import { fetchAdminMe, type PlatformPermission } from '@/services/admin'
 import { cn } from '@/lib/utils'
 import { AdminContext } from './admin-context'
-import { MfaGate } from './mfa-gate'
 
 interface AdminNavItem { key: string; path: string; icon: LucideIcon; permission: PlatformPermission }
 const ADMIN_NAV: AdminNavItem[] = [
@@ -57,13 +56,12 @@ function AdminNav({ can, onNavigate }: { can: (p: PlatformPermission) => boolean
 /**
  * Platform administration shell. Separate from the merchant workspace: it
  * never loads organisation data, and every request is authorised in the
- * database by platform role, permission and MFA (aal2).
+ * database by platform role, permission and active session.
  */
 export function AdminLayout() {
   const { t } = useTranslation()
   const { signOut } = useAuth()
   const navigate = useNavigate()
-  const queryClient = useQueryClient()
   const [open, setOpen] = useState(false)
   const me = useQuery({ queryKey: ['admin', 'me'], queryFn: fetchAdminMe, staleTime: 60_000 })
 
@@ -74,9 +72,6 @@ export function AdminLayout() {
         <EmptyState icon={ShieldAlert} title={t('admin:forbidden_title')} description={t('admin:forbidden_text')} action={<Button asChild><Link to="/app">{t('admin:back_to_app')}</Link></Button>} />
       </div>
     )
-  }
-  if (!me.data.mfa_satisfied) {
-    return <MfaGate onVerified={() => void queryClient.invalidateQueries({ queryKey: ['admin'] })} />
   }
   const perms = new Set(me.data.permissions ?? [])
   const can = (p: PlatformPermission) => perms.has(p)

@@ -9,7 +9,7 @@ this update on a hosted project, apply the migrations to staging and exercise:
    restriction and preserved financial data.
 4. Real evidence upload/download with two separate organizations and Storage RLS.
 5. Manual approval/rejection, concurrent approval/retry, renewal and receipt.
-6. Four administrator roles, MFA denial at aal1, merchant self-approval denial,
+6. Four administrator roles, allowed authorized access at aal1, merchant self-approval denial,
    super-admin protection, custom role escalation denial, suspension/restoration.
 7. Session revocation with two browsers and actual hosted Auth refresh tokens.
 8. Reports by currency/date, audit immutability and support threads.

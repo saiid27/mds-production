@@ -79,7 +79,7 @@ Branch-level restriction: a role assignment may be limited to one branch
 
 `features/billing` exposes restricted-mode renewal and support; subscription
 permissions are recomputed in PostgreSQL on every operation. `/admin` has a
-separate context and MFA gate; platform permissions are separate from tenant
+separate context with active-role and permission checks; platform permissions are separate from tenant
 roles. Administrative mutations use RPCs and platform audit logs.
 
 Printing commits no business transaction. `printDocument` renders an existing

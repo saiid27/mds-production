@@ -92,7 +92,7 @@ and should be reviewed before launch. Subscription payments now use manual evide
 ## Business update (local validation)
 
 Phone/password merchants, one-calendar-month trials, manual subscription payment
-reviews, platform administration with MFA, support and printer profiles are now
+reviews, platform administration with optional MFA, support and printer profiles are now
 implemented locally. Apply migrations through `20261215000600` to staging before
 using this update. SMS remains disabled until a provider is selected and configured.
 Physical printers and hosted Auth/Storage have not been verified.

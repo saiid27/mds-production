@@ -105,7 +105,9 @@
     "instructions": "Payment instructions",
     "translation": "Translation",
     "logo_path": "Payment method logo (PNG, JPEG, WebP; max 1 MB)",
-    "qr_path": "Payment QR image (max 1 MB)"
+    "qr_path": "Payment QR image (max 1 MB)",
+    "payment_setup_hint": "Add the method, recipient, payment number or account and instructions, then activate it to show customers. Eight-digit Mauritanian numbers are stored with +222.",
+    "preview": "Customer payment details preview"
   },
   "audit": {
     "title": "Platform audit log",

@@ -112,6 +112,6 @@ No other endpoints exist. Edge Functions (e.g. MDS AI) are planned and not imple
 See `src/services/admin.ts`, `billing.ts`, `printing.ts` for typed client
 contracts and migrations `20261215000100` through `00600` for authoritative
 validation. All administrative RPCs require the current platform permission
-and MFA. `admin_revoke_merchant_sessions(p_org,p_reason)` returns newly revoked
+and active-session checks. `admin_revoke_merchant_sessions(p_org,p_reason)` returns newly revoked
 session count. Printer bridge calls are local HTTPS, authenticated separately,
 and are not Supabase RPCs. See PLATFORM_ADMINISTRATION.md and PRINTER_INTEGRATION.md.

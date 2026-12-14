@@ -105,7 +105,9 @@
     "instructions": "Instructions de paiement",
     "translation": "Traduction",
     "logo_path": "Logo du moyen de paiement (PNG, JPEG, WebP ; 1 Mo max)",
-    "qr_path": "Image QR de paiement (1 Mo max)"
+    "qr_path": "Image QR de paiement (1 Mo max)",
+    "payment_setup_hint": "Ajoutez le moyen, le bénéficiaire, le numéro ou compte et les instructions, puis activez-le pour les clients. Les numéros mauritaniens à 8 chiffres sont enregistrés avec +222.",
+    "preview": "Aperçu des coordonnées de paiement client"
   },
   "audit": {
     "title": "Journal d’audit de la plateforme",

@@ -12,7 +12,7 @@ payment evidence into private storage, then submits a request. Allowed MIME,
 size, object path and tenant are checked. Existing requests retain plan-price
 snapshots when administrators later edit catalog prices.
 
-A payment administrator with MFA starts review and approves or rejects with a
+An authorized payment administrator starts review and approves or rejects with a
 reason. Approval locks the request, prevents repeat activation, extends a valid
 period or starts a new one, and issues a subscription receipt. Rejection permits
 a corrected request. There is no card processing or automatic transfer check.

@@ -88,7 +88,7 @@ reset role;
 insert into public.platform_admins (user_id, role_id) select :superadm::uuid, id from public.platform_roles where key = 'super_admin';
 select tests.login(:superadm::uuid);
 select tests.eq((public.admin_me() ->> 'mfa_satisfied')::boolean, false, 'admin session without MFA is detected');
-select tests.throws($$select public.admin_dashboard_stats()$$, 'mfa_required', 'platform permissions require MFA (aal2)');
+select tests.ok(public.admin_dashboard_stats() is not null, 'authorized platform administrator can use dashboard without MFA');
 select tests.login_mfa(:superadm::uuid);
 select public.admin_add_admin('pay@example.test', 'payment_admin');
 select tests.throws($$select public.admin_add_admin('support@example.test', 'nope')$$, 'role_not_found', 'unknown role rejected');

@@ -1,3 +1,4 @@
+import { PaymentMethodDetails } from './payment-method-details'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
@@ -171,6 +172,13 @@ export function BillingPage() {
               ))}
             </div>
           )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader><CardTitle>{t('billing:methods.title')}</CardTitle></CardHeader>
+        <CardContent className="space-y-4">
+          {methods.isLoading ? <Spinner /> : methods.error ? <ErrorState title={t('common:error_title')} message={errorMessage(methods.error, t)} /> : !methods.data?.length ? <p>{t('billing:methods.none')}</p> : methods.data.map(m => <section key={m.id}><h3 className="mb-2 font-semibold">{m.name}</h3><PaymentMethodDetails method={m} /></section>)}
         </CardContent>
       </Card>
 

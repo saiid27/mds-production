@@ -8,8 +8,8 @@
 | End-to-end | `npm run test:e2e` | Playwright on the production build (desktop + mobile) |
 | Everything except e2e | `npm run check` | |
 
-Current results (2026-12-14): 173 unit/component tests, 345 database assertions in
-6 suites plus the concurrency test, 29 Playwright tests (1 intentionally
+Current results (2026-12-14): 182 unit/component tests, 363 database assertions in
+7 suites plus the concurrency test, 29 Playwright tests (1 intentionally
 skipped on mobile) — all passing.
 
 ## Database tests (`supabase/tests`)

@@ -3,7 +3,7 @@ import type { AccessState, PaymentMethod, PaymentStatus, Plan } from '@/services
 
 /**
  * Platform administration. Every call goes through a SECURITY DEFINER RPC that
- * checks the caller's platform role, permission and MFA level (aal2): nothing
+ * checks the caller's platform role, permission and active session: nothing
  * here is authorised by the frontend.
  */
 const db = () => requireSupabase()

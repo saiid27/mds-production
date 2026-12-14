@@ -60,3 +60,25 @@ queries, browser login reaching onboarding, and ordinary-user denial at /admin.
 Temporary test users were deleted. Organization creation, payment approval,
 printer hardware and the other authenticated ERP flows still need acceptance.
 The preceding local-only notes record the earlier validation stage.
+
+
+## Administrator access and payment configuration follow-up
+
+User explicitly requested removing mandatory administrator MFA. Migrations
+20261215000800 and 00900 preserve role, permission and revoked-session checks,
+make MFA optional, and validate complete active payment methods. Admin UI has
+no MFA gate. Real payment details are to be entered by the owner in the admin
+payment-methods page, then activated. Shared payment-detail rendering now shows
+recipient/phone/account/instructions in both billing and payment pages, with an
+admin preview. Local verification: 182 unit/component tests and 363 SQL assertions,
+including unauthorized edits, inactive-method hiding, number normalization,
+admin access without MFA and suspended-role denial.
+
+
+The two policy/configuration migrations were applied to hosted Supabase after
+explicit user approval. A real aal1 administrator session successfully called
+the dashboard RPC. A transaction-rolled-back hosted test confirmed a merchant
+can read the activated method and its normalized recipient phone/instructions.
+No test payment method was left behind; the temporary test user was removed.
+At verification time the five seeded methods were inactive and no paid plan was
+active. Owner must supply actual recipient information and activate a paid plan.

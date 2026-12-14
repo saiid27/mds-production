@@ -25,7 +25,7 @@ export function useBillingOverview(orgId: string | undefined) {
 }
 
 export const usePlans = () => useQuery({ queryKey: billingKeys.plans, queryFn: fetchPlans })
-export const usePaymentMethods = () => useQuery({ queryKey: billingKeys.methods, queryFn: fetchPaymentMethods })
+export const usePaymentMethods = () => useQuery({ queryKey: billingKeys.methods, queryFn: fetchPaymentMethods, refetchInterval: 30_000 })
 export const usePaymentRequests = (orgId: string, enabled = true) =>
   useQuery({ queryKey: billingKeys.requests(orgId), queryFn: () => fetchPaymentRequests(orgId), enabled })
 export const useReceipts = (orgId: string, enabled = true) =>
