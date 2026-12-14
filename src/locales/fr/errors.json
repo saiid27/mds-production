@@ -152,5 +152,9 @@
   "commerce_duplicate_item": "Regroupez les articles identiques sur une ligne.",
   "commerce_insufficient_stock": "Stock insuffisant. Actualisez les quantités.",
   "commerce_reverse_document": "Les documents commerciaux doivent être annulés dans leur module ; la contrepassation manuelle est bloquée.",
-  "commerce_opening_exists": "Cet article a déjà des mouvements. Utilisez une réception plutôt qu’un stock initial."
+  "commerce_opening_exists": "Cet article a déjà des mouvements. Utilisez une réception plutôt qu’un stock initial.",
+  "commerce_payment_invalid": "Montant invalide ou supérieur au solde dû.",
+  "commerce_party_required": "Choisissez un client ou fournisseur actif adapté.",
+  "commerce_return_quantity": "Quantité retournée supérieure au solde retournable.",
+  "commerce_return_reason": "Indiquez un motif de retour."
 }

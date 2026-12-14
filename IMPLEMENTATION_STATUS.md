@@ -14,8 +14,8 @@ Legend: ✅ complete and tested · 🟡 partial · ⏳ pending
 | --- | --- |
 | `npm run lint` | ✅ 0 problems |
 | `npm run typecheck` | ✅ |
-| `npm test` (Vitest) | ✅ 182 tests |
-| `npm run db:test` (PostgreSQL 18, migrations + SQL suites) | ✅ 363 assertions, 7 suites + concurrency test |
+| `npm test` (Vitest) | ✅ 200 tests |
+| `npm run db:test` (PostgreSQL 18, migrations + SQL suites) | ✅ 472 assertions, 9 suites + accounting/commerce concurrency tests |
 | `npm run test:e2e` (Playwright, desktop + mobile) | ✅ 29 passed, 1 skipped by design |
 | `npm run build` | ✅ |
 
@@ -65,9 +65,7 @@ Legend: ✅ complete and tested · 🟡 partial · ⏳ pending
 
 ## Phases 3–9
 
-Phases 3–8 remain ⏳. Phase 9 subscription/administration code is locally implemented; integration validation remains pending. See [ROADMAP.md](ROADMAP.md). Navigation shows these modules as
-**planned** with their phase; their pages state that they are unavailable and
-show no placeholder data.
+Phases 3–4 are partial: operational stock, cash/credit sales, purchases, customer/supplier balances, collections, sales returns and the invoice register are implemented. See [COMMERCE.md](COMMERCE.md) for verified scope and remaining workflows. Other phases remain as listed in [ROADMAP.md](ROADMAP.md); unavailable modules retain planned navigation.
 
 ## Known limitations
 
@@ -75,8 +73,8 @@ show no placeholder data.
   compliance with a national standard. No tax rates are preconfigured.
 * Control accounts (receivables, payables, inventory) are reserved for
   sub-ledger postings and are rejected in manual, opening, adjustment and
-  accrual entries. Because the sub-ledgers arrive in phases 3–4, **opening
-  balances for receivables, payables and inventory cannot be recorded yet**.
+  accrual entries. Inventory opening quantities and costs are supported. Imported opening
+  receivables/payables are not supported yet.
   This needs a product decision (see Next steps).
 * Supabase TypeScript types are not generated yet (`npm run db:types`); the
   service layer uses hand-written domain types.

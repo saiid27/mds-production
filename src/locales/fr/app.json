@@ -47,7 +47,8 @@
       "settings": "Mes paramètres",
       "help": "Centre d'aide",
       "billing": "Abonnement",
-      "support": "Assistance"
+      "support": "Assistance",
+      "invoices": "Factures et dettes"
     },
     "open_menu": "Ouvrir le menu"
   },

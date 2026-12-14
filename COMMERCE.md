@@ -1,62 +1,88 @@
-# Cash sales, stock and POS — operational core
+# Stock, sales, credit and invoice register
 
-Active paid subscriptions enable `sales`, `inventory` and `pos`. Existing active
-paid organizations are enabled by migration 20261215001000; subsequent paid
-activation/renewal enables them through a subscription trigger. Active trials
-can use the modules selected in organization setup. Expiry/suspension blocks
-commercial reads and writes; existing accounting export rules remain unchanged.
+Active paid subscriptions enable sales, inventory and POS. Existing organizations
+use their real chart accounts and headquarters warehouse; no stock or sales are
+fabricated. Migration 20261215001100 adds customers/suppliers, credit transactions,
+collections, supplier payments, integrated sales returns and invoice history.
 
-## Use
+## Operating the business
 
-1. Open Inventory. Confirm the warehouse and existing account mapping. Existing
-   organizations are initialized with their real chart accounts and headquarters
-   warehouse; no items, stock or sales are fabricated.
-2. Add items with SKU/barcode, name and sale price in the organization's base currency.
-3. Enter actual opening stock once per item/warehouse, with actual acquisition
-   cost. This debits inventory and credits opening equity. For subsequent goods
-   bought and paid, use Paid stock receipt: debit inventory, credit the configured
-   cash/bank account. These valuation operations require inventory.manage and
-   accounting.journal.post. They are not substitutes for full supplier accounting.
-4. Open Sales or POS. Choose the warehouse, add items and quantities, confirm
-   receipt of payment, then post. The server uses the current catalog price,
-   verifies stock and permissions, and creates the receipt, stock movement and
-   balanced journal entry in one transaction.
-5. Print/reprint the stored receipt. Printing never repeats checkout. Physical
-   printing is a separate hardware integration; no physical printer was tested.
+1. Inventory: add items with SKU/barcode and catalog sale price. Enter actual
+   opening quantities and acquisition cost once per item/warehouse. Opening
+   requires inventory.manage and accounting.journal.post.
+2. Customers/Suppliers: register names, optional phone and address. Statements
+   link to their invoices, payments and outstanding debt in accessible branches.
+3. Purchases (or stock receipt): receive actual goods and acquisition cost;
+   choose fully paid, credit or partial payment. Credit requires a registered
+   supplier. Receiving requires purchases.manage, or inventory.manage together
+   with accounting.journal.post. The inventory module must be enabled.
+4. Sales/POS: choose warehouse, items, quantities, customer and payment terms.
+   Credit/partial payment requires a registered customer. The server validates
+   permissions and stock, uses catalog prices and posts the complete transaction.
+5. Invoice register: search by number/name, dates, party and settlement state;
+   browse all history with server pagination. View an invoice to collect a
+   customer debt or pay a supplier. Confirm actual money movement before posting.
+6. Sales return: select quantities remaining from the original invoice and enter
+   a reason. Stock returns at the original cost to the original warehouse. The
+   credit note reduces unpaid debt first; any excess is posted as a cash refund.
+   The operator must actually return that money to the customer.
+7. Print/reprint or download PDF from the stored invoice. Supported paper: A4,
+   A5, 80mm, 58mm. Configured printer paper is selected by default. PDF rasterizes
+   browser-shaped Arabic, preserves row boundaries and repeats the document and
+   column headings on subsequent standard pages. PDFs contain images rather
+   than searchable text. Browser printing can also save PDF through the OS.
 
-## Accounting and data integrity
+## Accounting and integrity
 
-- Base currency only, weighted-average valuation per warehouse/item. All amounts
-  are computed with PostgreSQL numeric; API money/quantity fields are strings.
-- Sale: debit cash/bank, credit revenue; debit cost of goods sold, credit inventory.
-- Last-unit depletion consumes the remaining stock value exactly, avoiding residue.
-- Organization lock + row locks serialize competing checkouts; no negative stock.
-- Required idempotency keys prevent duplicate posting on an in-page retry. The
-  client reuses its key after a timeout. This release has no offline checkout
-  queue or persisted cart; inspect recent sales after reloading an uncertain sale.
-- Server selects prices and validates account mappings; client totals and prices
-  cannot override a sale. Posted documents, lines and movements are immutable.
-- Manual journal reversal of commercial entries is blocked to prevent ledger/stock
-  divergence. Commercial returns/reversals require a future integrated workflow.
-- RLS, composite references, branch checks and RPC permission checks isolate tenants.
-  Cashiers cannot read inventory acquisition values or opening/receipt cost lines.
+- Base currency, weighted-average stock costing, PostgreSQL numeric arithmetic;
+  API amounts/quantities are exact strings. Frontend previews use Decimal.
+- Purchase: debit inventory; credit cash and/or supplier payable.
+- Sale: debit cash and/or customer receivable; credit revenue; debit COGS and
+  credit inventory. Last-unit depletion consumes remaining cost exactly.
+- Collection: debit cash, credit the invoice's original receivable account.
+  Supplier payment: debit the original payable account, credit cash.
+- Return: debit original revenue, credit debt and/or cash; debit original
+  inventory, credit original COGS. Partial returns consume at most remaining
+  original revenue/cost, including fractional-quantity rounding remainders.
+- Documents, lines, payments and movements are immutable. Corrections to a sale
+  use a separate linked credit note; the original invoice is retained.
+- Manual journal reversal of every commerce source is blocked; a journal-only
+  reversal would otherwise desynchronize stock or invoice settlement.
+- Required operation keys and organization/row locks serialize financial writes.
+  Parallel sales cannot oversell, collections cannot exceed debt, and returns
+  cannot restore/refund the same sold quantity twice.
+- Pending checkout keys/payloads survive reload in sessionStorage, scoped to
+  user/organization/module. Recovery reads a committed invoice or retries the
+  same key. Cancellation writes a server tombstone so a delayed original request
+  cannot post after cancellation. This is online recovery, not offline checkout.
+- New invoices retain issuer, party, SKU, name, price and account snapshots.
+  Legacy cash invoices retain their stored name/price and use current issuer/SKU
+  as fallback where the old schema did not retain a snapshot.
+- Tenant/branch permissions are checked server-side. Cashiers cannot retrieve
+  acquisition costs. Expired subscriptions retain read-only invoice export;
+  financial writes remain blocked. Suspended organizations remain restricted.
 
-## Scope
+## Verification and boundaries
 
-Available: items, warehouses, opening quantities, paid stock receipts, online cash
-sales/POS, customer name on receipt, recent sale history, receipt printing and
-automatic ledger posting. Online paid activation enables the core automatically.
+SQL suites 80/90 cover ledger, stock, credit, payments, returns, original account
+mapping, exact strings, permission/tenant isolation, expiry and immutability.
+Concurrency tests race sales, collections and returns. Component tests cover
+checkout retry/reload/cancellation, credit checkout, collections, returns and
+printing stored totals without reposting. Chromium generated real Arabic PDFs
+with 100 lines on all four paper sizes. The HTTPS printer bridge is tested with
+a temporary loopback socket for origin/token/allowlist enforcement and bytes.
+No physical printer or complete merchant browser login was tested: a printer
+model/connection and the merchant's own login are needed for those checks.
 
-Still pending: customer/supplier sub-ledgers, credit invoices, quotes, taxes,
-returns, credit notes, purchase orders, supplier bills, transfers between warehouses,
-FIFO, offline sales reconciliation, native fiscal invoice formats and plan-specific
-feature/user quotas. These are not reported as completed phases 3 and 4.
+Not implemented: tax calculations or jurisdiction-specific fiscal compliance,
+quotes, purchase orders, supplier returns, warehouse transfers, FIFO, offline
+sales, refunds through payment gateways, and independent reversal of a mistaken
+collection. These remaining workflows are not reported as completed phases 3–4.
 
-## Verification
-
-80_commerce_stock_pos.test.sql covers price tampering, exact amounts, valuation,
-ledger balancing, idempotency, overselling, late ledger-failure rollback, expired
-subscriptions, disabled modules, cross-tenant references, branch access, cashier
-cost privacy, opening restrictions and cash restocking. commerce-concurrency.sh
-races two checkouts for the last unit and requires exactly one committed sale.
-The component test covers timeout retry keys and receipt printing without reposting.
+Hosted verification (2026-12-14): migration 011 applied successfully. A complete
+purchase → supplier settlement → partial-credit sale → collection → partial/full
+return cycle passed against hosted Supabase using the member's authenticated
+database role inside BEGIN/ROLLBACK. It verified stock/value restoration, debt,
+refund, invoice payment/return history and accounting_integrity_check. The
+transaction was rolled back; no test items, parties, documents or ledger entries
+were retained. This verifies the hosted database, not a merchant browser login.

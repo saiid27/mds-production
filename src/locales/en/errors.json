@@ -152,5 +152,9 @@
   "commerce_duplicate_item": "Combine duplicate items into one line.",
   "commerce_insufficient_stock": "Insufficient stock. Refresh quantities before retrying.",
   "commerce_reverse_document": "Reverse commercial documents through their originating module; manual journal reversal is blocked.",
-  "commerce_opening_exists": "This item already has stock movements. Use a stock receipt instead of opening stock."
+  "commerce_opening_exists": "This item already has stock movements. Use a stock receipt instead of opening stock.",
+  "commerce_payment_invalid": "Invalid amount or amount exceeds the outstanding debt.",
+  "commerce_party_required": "Choose an active customer or supplier for this transaction.",
+  "commerce_return_quantity": "Return quantity exceeds the remaining returnable quantity.",
+  "commerce_return_reason": "Enter a return reason."
 }

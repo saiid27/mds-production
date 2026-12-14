@@ -8,8 +8,8 @@
 | End-to-end | `npm run test:e2e` | Playwright on the production build (desktop + mobile) |
 | Everything except e2e | `npm run check` | |
 
-Current results (2026-12-14): 182 unit/component tests, 363 database assertions in
-7 suites plus the concurrency test, 29 Playwright tests (1 intentionally
+Current results (2026-12-14): 200 unit/component tests, 472 database assertions in
+9 suites plus accounting and commerce concurrency tests, 29 Playwright tests (1 intentionally
 skipped on mobile) — all passing.
 
 ## Database tests (`supabase/tests`)
@@ -87,3 +87,17 @@ ledger integration, tenant/branch isolation, expiry and cashier cost privacy.
 commerce-concurrency.sh races two sales against one unit; exactly one may commit.
 commerce-checkout.test.tsx verifies timeout retries retain their key and printing
 does not post a second sale. No customer financial records are used by local tests.
+
+## Integrated commercial cycle
+
+See [COMMERCE.md](COMMERCE.md). Suite 90 tests credit purchases/sales, mixed
+payments, collections, overpayments, credit notes, cash refunds, fractional
+rounding, immutable snapshots, original account mappings, expired read-only
+export and permission boundaries. Commerce concurrency races collections and
+returns as well as the last stock unit. Component tests cover reload recovery,
+cancellation tombstones and credit checkout, plus invoice printing, collection
+retry keys and selected return quantities.
+
+A Chromium check generated valid Arabic PDFs with 100 item rows in A4, A5,
+80mm and 58mm and inspected an A4 PDF raster preview. This verifies document
+generation, not physical paper output. The real printer model is still needed.

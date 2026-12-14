@@ -30,3 +30,14 @@ audited MFA-protected session revocation, and a token-authenticated loopback HTT
 print bridge for Windows/macOS/network ESC/POS output. Added permission, auth,
 translation, session-RLS and bridge tests. SMS delivery and physical hardware remain
 unverified. No hosted deployment or migration was performed.
+
+## 2026-12-14 — integrated credit and invoice cycle
+
+- Customers/suppliers, partial and credit sales/purchases, debt collections and
+  supplier settlements linked to posted accounting entries.
+- Linked sales credit notes restore original stock costs, reduce debt first and
+  post cash refunds; concurrent requests cannot overpay or over-return.
+- Searchable paginated invoice register, party statements, immutable invoice
+  snapshots, original control-account mappings and read-only export on expiry.
+- Reload-safe checkout recovery/cancellation, Arabic PDF downloads and printer
+  paper selection; standard PDF pages repeat headings and show page numbers.

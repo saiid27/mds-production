@@ -45,10 +45,11 @@ export const NAVIGATION: NavGroup[] = [
   {
     key: 'commercial',
     items: [
+      { key: 'invoices', path: '/app/m/invoices', icon: FileText, status: 'available' },
       { key: 'sales', path: '/app/m/sales', icon: ShoppingCart, module: 'sales', permission: 'sales.view', status: 'available' },
-      { key: 'customers', path: '/app/m/customers', icon: Users, module: 'sales', status: 'planned', phase: 3 },
-      { key: 'purchases', path: '/app/m/purchases', icon: ShoppingBag, module: 'purchases', status: 'planned', phase: 3 },
-      { key: 'suppliers', path: '/app/m/suppliers', icon: Truck, module: 'purchases', status: 'planned', phase: 3 },
+      { key: 'customers', path: '/app/m/customers', icon: Users, module: 'sales', permission: 'customers.view', status: 'available' },
+      { key: 'purchases', path: '/app/m/purchases', icon: ShoppingBag, module: 'inventory', permission: 'inventory.view', status: 'available' },
+      { key: 'suppliers', path: '/app/m/suppliers', icon: Truck, permission: 'suppliers.view', status: 'available' },
       { key: 'inventory', path: '/app/m/inventory', icon: Package, module: 'inventory', permission: 'inventory.view', status: 'available' },
       { key: 'warehouses', path: '/app/m/warehouses', icon: Warehouse, module: 'inventory', permission: 'inventory.view', status: 'available' },
       { key: 'pos', path: '/app/m/pos', icon: Store, module: 'pos', permission: 'pos.use', status: 'available' },
@@ -96,7 +97,7 @@ export const ACCOUNTING_TABS = [
  * requests, support, and read-only reports for data export. The database
  * enforces the same restriction on every write.
  */
-export const RESTRICTED_ALLOWED_PATHS = ['/app/billing', '/app/support', '/app/settings', '/app/reports'] as const
+export const RESTRICTED_ALLOWED_PATHS = ['/app/billing', '/app/support', '/app/settings', '/app/reports', '/app/m/invoices'] as const
 
 export function isAllowedWhileRestricted(pathname: string): boolean {
   return RESTRICTED_ALLOWED_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`))
