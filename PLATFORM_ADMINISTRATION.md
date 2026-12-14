@@ -1,6 +1,7 @@
 # Platform administration
 
-`/admin` is separate from the merchant workspace. Every administrative RPC uses
+`/admin` is separate from the merchant workspace. Default sign-in directs active
+platform administrators there; they do not need to create an organization. Every administrative RPC uses
 `private.require_platform_permission`: active platform administrator, required
 permission and non-revoked session; MFA is optional by explicit user request. The UI gate is only a convenience.
 

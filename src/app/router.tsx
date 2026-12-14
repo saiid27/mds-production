@@ -1,3 +1,4 @@
+import { AdminLandingGuard } from '@/features/auth/admin-landing-guard'
 import { lazy, Suspense, type ComponentType } from 'react'
 import { createBrowserRouter, Navigate, Outlet } from 'react-router'
 import { PublicLayout } from '@/components/layout/public-layout'
@@ -53,12 +54,12 @@ export const router = createBrowserRouter([
   {
     element: <RequireAuth><Outlet /></RequireAuth>,
     children: [
-      { path: 'onboarding', element: page(() => import('@/features/onboarding/onboarding-page'), 'OnboardingPage') },
+      { path: 'onboarding', element: <AdminLandingGuard>{page(() => import('@/features/onboarding/onboarding-page'), 'OnboardingPage')}</AdminLandingGuard> },
       {
         path: 'app',
         element: page(() => import('@/components/layout/app-layout'), 'AppLayout'),
         children: [
-          { index: true, element: page(() => import('@/features/dashboard/dashboard-page'), 'DashboardPage') },
+          { index: true, element: <AdminLandingGuard>{page(() => import('@/features/dashboard/dashboard-page'), 'DashboardPage')}</AdminLandingGuard> },
           {
             path: 'accounting',
             element: page(() => import('@/features/accounting/accounting-layout'), 'AccountingLayout'),

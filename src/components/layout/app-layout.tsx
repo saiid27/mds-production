@@ -1,3 +1,4 @@
+import { AdminLandingGuard } from '@/features/auth/admin-landing-guard'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, Outlet, useLocation, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
@@ -139,7 +140,7 @@ export function AppLayout() {
         <ErrorState title={t('common:error_title')} message={errorMessage(error, t)} onRetry={() => window.location.reload()} retryLabel={t('common:retry')} />
       </div>
     )
-  if (!organization || !ctx) return <Navigate to="/onboarding" replace />
+  if (!organization || !ctx) return <AdminLandingGuard><Navigate to="/onboarding" replace /></AdminLandingGuard>
   if (permissions.isLoading || modules.isLoading || billing.isLoading) return <FullPageSpinner />
   // UX gate only; if the state cannot be loaded the database still enforces access.
   const restricted = billing.data ? !hasAccess(billing.data.state) : false

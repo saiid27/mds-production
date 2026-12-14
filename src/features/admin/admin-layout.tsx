@@ -60,10 +60,10 @@ function AdminNav({ can, onNavigate }: { can: (p: PlatformPermission) => boolean
  */
 export function AdminLayout() {
   const { t } = useTranslation()
-  const { signOut } = useAuth()
+  const { user, signOut } = useAuth()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
-  const me = useQuery({ queryKey: ['admin', 'me'], queryFn: fetchAdminMe, staleTime: 60_000 })
+  const me = useQuery({ queryKey: ['admin', 'me', user?.id], queryFn: fetchAdminMe, staleTime: 60_000 })
 
   if (me.isLoading) return <FullPageSpinner />
   if (!me.data?.is_admin) {
@@ -102,7 +102,7 @@ export function AdminLayout() {
             <Button variant="ghost" size="icon" className="lg:hidden" aria-label={t('app:nav.open_menu')} onClick={() => setOpen(true)}><Menu /></Button>
             <span className="rounded bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">{t('admin:environment')}</span>
             <div className="ms-auto flex items-center gap-1">
-              <Button asChild variant="ghost" size="sm"><Link to="/app">{t('admin:back_to_app')}</Link></Button>
+              <Button asChild variant="ghost" size="sm"><Link to="/">{t('common:back_home')}</Link></Button>
               <LanguageSwitcher compact />
               <ThemeToggle />
               <Button variant="ghost" size="icon" aria-label={t('auth:logout')} onClick={() => void signOut().then(() => navigate('/login'))}><LogOut /></Button>

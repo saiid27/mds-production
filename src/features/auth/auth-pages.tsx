@@ -1,3 +1,4 @@
+import { PostLoginRedirect } from './admin-landing-guard'
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
@@ -45,7 +46,7 @@ export function LoginPage() {
   const form = useForm<LoginValues>({ resolver: zodResolver(loginSchema), defaultValues: { country: DEFAULT_COUNTRY, phone: '', password: '' } })
   const next = safeNext(params.get('next'))
 
-  if (user) return <Navigate to={next} replace />
+  if (user) return <PostLoginRedirect to={next} />
 
   const onSubmit = form.handleSubmit(async (values) => {
     setError(null)
@@ -114,7 +115,7 @@ export function EmailLoginPage() {
   const [error, setError] = useState<string | null>(null)
   const form = useForm<EmailLoginValues>({ resolver: zodResolver(emailLoginSchema), defaultValues: { email: '', password: '' } })
   const next = safeNext(params.get('next'))
-  if (user) return <Navigate to={next} replace />
+  if (user) return <PostLoginRedirect to={next} />
 
   const onSubmit = form.handleSubmit(async (values) => {
     setError(null)
@@ -170,7 +171,7 @@ export function RegisterPage() {
   })
   const acceptTerms = useWatch({ control: form.control, name: 'accept_terms' })
   const intent = useWatch({ control: form.control, name: 'signup_intent' })
-  if (user) return <Navigate to={safeNext(params.get('next'))} replace />
+  if (user) return <PostLoginRedirect to={safeNext(params.get('next'))} />
 
   const onSubmit = form.handleSubmit(async (v) => {
     setError(null)
@@ -438,7 +439,7 @@ export function AuthCallbackPage() {
     const id = setTimeout(() => setTimedOut(true), 8000)
     return () => clearTimeout(id)
   }, [])
-  if (user) return <Navigate to={safeNext(params.get('next'))} replace />
+  if (user) return <PostLoginRedirect to={safeNext(params.get('next'))} />
   if (loading || !timedOut) return <FullPageSpinner />
   return (
     <AuthShell title={t('auth:callback.failed_title')}>

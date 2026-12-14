@@ -82,3 +82,14 @@ can read the activated method and its normalized recipient phone/instructions.
 No test payment method was left behind; the temporary test user was removed.
 At verification time the five seeded methods were inactive and no paid plan was
 active. Owner must supply actual recipient information and activate a paid plan.
+
+
+## Administrator landing fix
+
+Default login now resolves the active platform role before choosing the landing
+page. Administrators go to /admin; /onboarding and the empty merchant workspace
+also redirect them to administration without displaying the organization wizard.
+Explicit safe invitation destinations remain intact. Role-query failures show
+a retry action instead of assuming the account is a merchant. The admin-role
+cache is scoped by user ID. Seven regression tests cover administrator/merchant
+routing, direct onboarding access, invitations, failure and signed-out access.
