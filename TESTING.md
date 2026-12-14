@@ -1,0 +1,62 @@
+# Testing
+
+| Suite | Command | Scope |
+| --- | --- | --- |
+| Static analysis | `npm run lint`, `npm run typecheck` | ESLint (typescript-eslint, react-hooks, ban on `parseFloat`), strict TypeScript |
+| Unit & component | `npm test` | Vitest + Testing Library + fake IndexedDB |
+| Database | `npm run db:test` | Real PostgreSQL: migrations + SQL assertions + concurrency |
+| End-to-end | `npm run test:e2e` | Playwright on the production build (desktop + mobile) |
+| Everything except e2e | `npm run check` | |
+
+Current results (2026-12-14): 107 unit/component tests, 208 database assertions in
+4 suites plus the concurrency test, 29 Playwright tests (1 intentionally
+skipped on mobile) — all passing.
+
+## Database tests (`supabase/tests`)
+
+`scripts/db-test.sh` creates a **throwaway** PostgreSQL cluster in a temporary
+directory (never touches a real database), installs a minimal Supabase shim
+(`anon`/`authenticated`/`service_role` roles, `auth.users`, `auth.uid()` from
+JWT claims, default privileges), applies every migration, and runs each
+`*.test.sql` against a fresh copy. Set `PG_BIN` if the PostgreSQL binaries are
+not on `PATH`.
+
+| Suite | Covers |
+| --- | --- |
+| `10_tenancy_rls` | Organization creation, membership, invitations (hashing, e-mail binding, single use, expiry), cross-tenant isolation on every table, escalation guards, suspension, private function exposure, audit-log immutability |
+| `20_accounting_engine` | Drafts, numbering at posting, idempotency, balancing, account rules (header, inactive, control, currency), approval workflow and self-approval, immutability of posted entries, reversals, periods, multi-currency and rounding, MRU/MRO ratio |
+| `30_financial_reports` | Trial balance, general ledger, income statement, balance sheet (with current earnings), branch filters, dashboard, year-end close and reopen, permission checks |
+| `40_client_writes` | Every direct table write the frontend performs — allowed for the right role, refused for others, privileged columns protected, tenant key immutable, exchange-rate RPC validation |
+| `concurrency.sh` | 8 parallel workers × 10 postings: numbers unique and gapless |
+
+## Unit, component and i18n tests
+
+* `src/lib/*.test.ts` — money parsing (locale separators, Arabic-Indic digits,
+  strict grouping), Decimal arithmetic, rounding, MRU/MRO, journal totals,
+  formatting, CSV injection protection, period ranges, account hierarchy, error
+  mapping, offline drafts.
+* `src/features/auth/safe-next.test.ts` — open-redirect protection.
+* `tests/unit/i18n.test.ts` — identical key sets and placeholders in ar/fr/en,
+  complete plural forms, every `ns:key` used in source exists, every dynamic key
+  family (navigation, statuses, subtypes, modules, …) is translated, and every
+  error code, permission and default role defined in the SQL migrations has a
+  translation.
+* `tests/unit/components.test.tsx` — RTL switching, permission guard, money
+  input normalisation, translated components.
+
+## End-to-end (`tests/e2e`)
+
+Runs against `vite preview` of the production build without a backend: public
+pages render in French by default, Arabic switches the document to RTL, the
+language switcher works, no horizontal overflow on desktop and mobile, pricing
+and legal pages are labelled provisional/draft, unknown routes show a 404, and
+the workspace refuses to start without Supabase (no fake login).
+Install the browser once with `npx playwright install chromium`.
+
+## Manual checks still required (need a Supabase instance)
+
+- Sign-up with e-mail confirmation, password reset, MFA enrolment and challenge
+- Logo upload and signed URLs (storage policies)
+- Full authenticated UI flows: onboarding → journal entry → approval → posting → reports, in all three languages
+- Printing reports to PDF in Arabic and French
+- PWA install and update prompt on Android/iOS

@@ -1,0 +1,96 @@
+# Implementation status
+
+_Last updated: 2026-12-14 — version 0.1.0 (pre-release)._
+
+Legend: ✅ complete and tested · 🟡 partial · ⏳ pending
+
+> Not production-ready. Professional accounting validation, a security review,
+> legal review of the public legal pages and confirmed pricing are required
+> before handling real financial data.
+
+## Verification (latest run)
+
+| Check | Result |
+| --- | --- |
+| `npm run lint` | ✅ 0 problems |
+| `npm run typecheck` | ✅ |
+| `npm test` (Vitest) | ✅ 107 tests |
+| `npm run db:test` (PostgreSQL 18, migrations + SQL suites) | ✅ 208 assertions, 4 suites + concurrency test |
+| `npm run test:e2e` (Playwright, desktop + mobile) | ✅ 29 passed, 1 skipped by design |
+| `npm run build` | ✅ |
+
+## Phase 1 — Foundation
+
+| Item | Status | Notes |
+| --- | --- | --- |
+| Project setup (React, strict TS, Vite, Tailwind, ESLint, Vitest, Playwright, CI) | ✅ | `.github/workflows/ci.yml` (web, database, e2e jobs) |
+| Design system, light/dark theme, responsive layout | ✅ | Radix-based components, brand tokens, print styles |
+| i18n ar/fr/en with RTL | ✅ | 7 namespaces; parity, placeholder and coverage tests |
+| Supabase Auth: sign-up with confirmation, sign-in, reset, callback | ✅ | Needs manual verification on a Supabase instance |
+| TOTP MFA enrolment, password change, global sign-out | ✅ | MFA optional (not enforced per role) |
+| Organizations, settings, onboarding wizard with industry presets | ✅ | 19 industries, 5 chart templates |
+| Branches (HQ + additional), branch switcher, branch-scoped roles | ✅ | |
+| RBAC: 47 permissions, 14 seeded roles + owner + platform admin, custom roles, escalation guards | ✅ | See [PERMISSIONS.md](PERMISSIONS.md) |
+| Invitations (hashed token, e-mail bound, expiry) | 🟡 | Link must be shared manually — no e-mail delivery yet |
+| Row Level Security and tenant isolation | ✅ | Plus composite FKs, immutable tenant key, column grants |
+| Audit trail (append-only) + viewer | ✅ | No CSV export of the audit log yet |
+| Organization files (logo) in private storage | 🟡 | Policies not testable in the local harness |
+| Public website and draft legal pages | ✅ | Legal pages are drafts; prices provisional |
+| PWA (installable shell, update prompt, local drafts) | ✅ | Offline posting intentionally unsupported |
+| Departments | 🟡 | Table, RLS and journal dimension exist; no management UI |
+| Platform administration UI | ⏳ | Phase 9 |
+| Subscriptions / billing | ⏳ | Phase 9 — no payment processing exists |
+
+## Phase 2 — Accounting engine
+
+| Item | Status | Notes |
+| --- | --- | --- |
+| Chart of accounts (hierarchy, types/subtypes, control/system accounts, translations) | ✅ | |
+| Journal entries: drafts, submit, approve/reject, post, reverse, duplicate, delete draft | ✅ | |
+| Maker-checker and self-approval control | ✅ | |
+| Gapless numbering, idempotency, concurrency safety | ✅ | |
+| Fiscal years, monthly periods, period close, year-end close and reopen | ✅ | |
+| Multi-currency (rates, MRU/MRO fixed ratio, rounding residual) | ✅ | |
+| Cost centres | ✅ | |
+| Trial balance, general ledger, income statement (+ comparison), balance sheet (+ comparison) | ✅ | Print to PDF and CSV |
+| Dashboard with KPIs and charts from posted data | ✅ | Empty state when no data — nothing simulated |
+| Integrity check | ✅ | |
+| Cash-flow statement | ⏳ | |
+| Realised / unrealised FX gains and losses, revaluation | ⏳ | |
+| Recurring entries / templates | ⏳ | |
+| Attachments on journal entries | ⏳ | Storage area prepared (`documents.manage`) |
+| XLSX and native PDF export | ⏳ | Browser print-to-PDF and CSV available |
+| Opening-balance assistant | 🟡 | Possible via an "Opening balances" entry type; no guided import |
+| Bulk import of accounts/entries | ⏳ | |
+
+## Phases 3–9
+
+All ⏳ — see [ROADMAP.md](ROADMAP.md). Navigation shows these modules as
+**planned** with their phase; their pages state that they are unavailable and
+show no placeholder data.
+
+## Known limitations
+
+* No independent accounting review; chart templates are generic and claim no
+  compliance with a national standard. No tax rates are preconfigured.
+* Control accounts (receivables, payables, inventory) are reserved for
+  sub-ledger postings and are rejected in manual, opening, adjustment and
+  accrual entries. Because the sub-ledgers arrive in phases 3–4, **opening
+  balances for receivables, payables and inventory cannot be recorded yet**.
+  This needs a product decision (see Next steps).
+* Supabase TypeScript types are not generated yet (`npm run db:types`); the
+  service layer uses hand-written domain types.
+* Storage policies are verified only on a real Supabase instance.
+* Invitation e-mails are not sent automatically.
+* Edge Functions (MDS AI) are not implemented; `supabase/config.toml` declares none.
+* Rate limiting relies on Supabase defaults.
+* The large `charts` chunk (Recharts) is loaded only on the dashboard route.
+
+## Next steps
+
+1. Run the manual checks in [TESTING.md](TESTING.md#manual-checks-still-required-need-a-supabase-instance) against a staging Supabase project.
+2. Decide how opening balances for control accounts are recorded before phase 3
+   (e.g. an `opening` exception for control accounts restricted to the
+   opening-balance date, or sub-ledger opening documents).
+3. Phase 3: customers/suppliers sub-ledgers, invoices and payments posting to
+   control accounts through the engine.

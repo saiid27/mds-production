@@ -65,5 +65,5 @@ enable_signup = false
 enabled = true
 policy = "per_worker"
 
-[functions.mds-ai]
-verify_jwt = true
+# Edge Functions (e.g. MDS AI) are not implemented yet; declare them here with
+# verify_jwt = true when they are added (roadmap phase 8).
